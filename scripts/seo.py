@@ -156,7 +156,7 @@ def questions(data):
                    " ".join(queue) + " Queue time is from the job being created to a runner picking it up, from the GitHub API."))
 
     qa.append(("How often are the results updated?",
-               f"The benchmark runs weekly on GitHub Actions and the code is open source. These results were updated on {updated}, "
+               f"The benchmark runs daily on GitHub Actions and the code is open source. These results were updated on {updated}, "
                f"covering {len(names)} providers."))
     return names, qa
 
@@ -210,7 +210,7 @@ def llms_txt(data, names, qa):
     out = ["# runnersbench", "",
            f"> Independent, open-source benchmarks of {len(names)} GitHub Actions runner providers ({join(names)}), "
            "run side by side on 4 vCPU Linux x64 and arm64 runners and each provider's smallest Apple Silicon Mac. "
-           f"Results are refreshed weekly; these were updated on {updated}.", "",
+           f"Results are refreshed daily; these were updated on {updated}.", "",
            "The headline workload is the CI total: a CI job of a Redis build with make -j, PostHog's lint (ruff and oxlint) and type check (ty), "
            "and Zod's Vitest suite run back to back, plus a cold and a cached Plausible Docker build as two more jobs. Macs skip the type check, which needs more memory than the smallest Macs have, and Docker. Its cost uses each provider's list price and billing rounding. Synthetic "
            "sysbench, fio and download-speed hardware tests are in the data but not used for rankings, because a machine can be tuned for them.", ""]
@@ -279,7 +279,7 @@ def main():
     with open(os.path.join(site, "sitemap.xml"), "w") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
                 '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                f"  <url><loc>{URL}</loc><lastmod>{data['generated_at'][:10]}</lastmod><changefreq>weekly</changefreq></url>\n"
+                f"  <url><loc>{URL}</loc><lastmod>{data['generated_at'][:10]}</lastmod><changefreq>daily</changefreq></url>\n"
                 "</urlset>\n")
 
 

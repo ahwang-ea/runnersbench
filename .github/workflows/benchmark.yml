@@ -27,8 +27,7 @@ on:
         required: false
         default: ""
   schedule:
-    - cron: "17 6 * * 1"
-    # Re-runs Celesto, Checklane and Groundbox every day; the setup step below picks it out by this exact cron string.
+    # Re-runs every runner, so the History chart gets a point a day.
     - cron: "41 5 * * *"
 
 permissions:
@@ -55,10 +54,10 @@ jobs:
       - uses: actions/checkout@v7
       - id: matrix
         env:
-          PROVIDERS: ${{ github.event.schedule == '41 5 * * *' && 'celesto,checklane,groundbox' || inputs.providers }}
+          PROVIDERS: ${{ inputs.providers }}
           PLATFORMS: ${{ inputs.platforms }}
           REPETITIONS: ${{ inputs.repetitions || '3' }}
-          FORCE: ${{ github.event.schedule == '41 5 * * *' || inputs.force }}
+          FORCE: ${{ github.event_name == 'schedule' || inputs.force }}
           BENCHMARKS: ${{ inputs.benchmarks }}
         run: |
           version=$(cat bench/VERSION)

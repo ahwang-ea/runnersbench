@@ -25,9 +25,19 @@ COMPARABLE_FROM = {"cpu_single": 2, "cpu_multi": 2, "cache_save": 3, "cache_rest
                    "memory": 6}
 
 
+DOCKER_METRICS = {"docker_build", "docker_cached", "ci_job", "ci_cost"}
+
+
 def comparable(sample, key):
-    # The download's CDN warm-up came in at version 4 without a version bump.
+    # Two changes came in without a version bump: the download's CDN warm-up, and --no-cache on the cold Docker
+    # build, before which builders that keep layers between jobs could reuse them. Results from then on record
+    # the warm-up and the Docker cache setting.
     if key == "download" and analyze.get(sample, "benchmarks", "download", "warmup") is None:
+        return False
+    if key in DOCKER_METRICS and sample["spec"].get("os") != "macos" and analyze.get(sample, "benchmarks", "docker", "cache") is None:
+        return False
+    # Homebrew's sysbench doesn't do the work on Apple Silicon; the first Mac results have its numbers.
+    if key in ("cpu_single", "cpu_multi") and sample["spec"].get("os") == "macos":
         return False
     return (sample.get("benchmark_version") or 0) >= COMPARABLE_FROM.get(key, 1)
 

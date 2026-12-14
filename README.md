@@ -3,7 +3,7 @@
 <p align="center">
   <a href="https://runnersbench.com/"><img src="https://img.shields.io/badge/results-runnersbench.com-2b3445?style=flat-square" alt="Results"></a>
   <a href="https://github.com/lockyer-labs/runnersbench/actions/workflows/benchmark.yml"><img src="https://img.shields.io/github/actions/workflow/status/lockyer-labs/runnersbench/benchmark.yml?style=flat-square&label=benchmark&color=2b3445" alt="Benchmark workflow"></a>
-  <img src="https://img.shields.io/badge/runs-weekly-677286?style=flat-square" alt="Runs weekly">
+  <img src="https://img.shields.io/badge/runs-daily-677286?style=flat-square" alt="Runs daily">
 </p>
 
 <p align="center">
@@ -87,9 +87,10 @@ virtualization, kernel, location and network.
 setup ─▶ bench × runner × 3 ─▶ analyze ─▶ gh-pages
 ```
 
-[`benchmark.yml`](.github/workflows/benchmark.yml) runs weekly and on demand, and re-runs Celesto, Checklane and Groundbox every day.
-**setup** builds a matrix from [`providers.json`](providers.json), skipping
-runners that already have a result at the current benchmark version.
+[`benchmark.yml`](.github/workflows/benchmark.yml) runs every runner daily, and on demand.
+**setup** builds a matrix from [`providers.json`](providers.json); an
+on-demand run skips runners that already have a result at the current
+benchmark version unless `force` is set.
 **bench** runs [`bench/run.py`](bench/run.py) on each runner. **analyze**
 merges the results, adds queue times, rebuilds the [site](site/) from every
 stored result and refreshes the provider table above.
@@ -97,8 +98,8 @@ stored result and refreshes the provider table above.
 Each run's samples are also archived as measured in `results/runs/` on
 `gh-pages`, and [`scripts/history.py`](scripts/history.py) turns the archive
 into the site's History chart, comparing only runs measured the same way.
-[`scripts/backfill_runs.py`](scripts/backfill_runs.py) rebuilt the archive for
-runs from before it existed out of the branch's git history.
+[`scripts/backfill_runs.py`](scripts/backfill_runs.py) filled in the runs from
+before the archive existed, from their Actions artifacts.
 
 Run **Benchmark** from the Actions tab with `providers` (e.g. `depot,luxor`),
 `platforms` (e.g. `x64,arm64`),
@@ -192,7 +193,8 @@ branch's latest commit. The Docker builds aren't run on CircleCI yet.
 
 ## Caveats
 
-- Three runs at one moment show the spread, not changes over time.
+- Each day's three runs at one moment show the spread; the site's History chart
+  shows changes over time.
 - GitHub's `ubuntu-24.04` has 4 vCPUs only on public repos, where it's free;
   it's priced at the 4-core larger runner rate.
 - Prices are list prices; check them against each provider's pricing page.
