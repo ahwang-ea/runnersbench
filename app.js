@@ -818,6 +818,148 @@ function renderCompare(data) {
   );
 }
 
+// From history.json, which older publishes don't have; the section stays hidden without it.
+let historyData = null;
+let historyView = null;
+let historyMetric = new URLSearchParams(location.search).get("history");
+// Off unless the visitor turned it on, which stores "1".
+let historyLog = localStorage.getItem("history-log") === "1";
+const DAY = 86400000;
+
+function historySeries(runners, metric) {
+  return runners
+    .map((r) => ({ r, points: (historyData.runners[r.label] ?? []).filter((p) => p.values[metric.key] !== undefined) }))
+    .filter((s) => s.points.length);
+}
+
+function renderHistory(view) {
+  historyView = view;
+  const section = document.getElementById("s-history");
+  const select = document.getElementById("history-metric");
+  const available = historyData ? view.metrics.filter((m) => historySeries(view.runners, m).some((s) => s.points.length > 1)) : [];
+  section.hidden = !available.length;
+  document.querySelector('.section-nav a[href="#s-history"]').hidden = section.hidden;
+  if (section.hidden) return;
+  // Without a choice, the first metric that most runners have more than one run of.
+  const spread = (m) => historySeries(view.runners, m).filter((s) => s.points.length > 1).length;
+  const metric = available.find((m) => m.key === historyMetric)
+    ?? available.find((m) => spread(m) * 2 >= view.runners.length) ?? available[0];
+  const groups = [...new Set(available.map((m) => m.group))];
+  select.replaceChildren(...groups.map((g) => el("optgroup", { label: g },
+    ...available.filter((m) => m.group === g).map((m) => el("option", { value: m.key, textContent: m.label, selected: m === metric })))));
+  drawHistory();
+}
+
+function enableHistory() {
+  const select = document.getElementById("history-metric");
+  select.addEventListener("change", () => {
+    historyMetric = select.value;
+    const url = new URL(location.href);
+    url.searchParams.set("history", historyMetric);
+    history.replaceState(null, "", url);
+    drawHistory();
+  });
+  const log = document.getElementById("history-log");
+  log.checked = historyLog;
+  log.addEventListener("change", () => {
+    historyLog = log.checked;
+    localStorage.setItem("history-log", historyLog ? "1" : "");
+    if (historyView) drawHistory();
+  });
+  const node = document.getElementById("history");
+  new ResizeObserver(() => {
+    if (historyView && !document.getElementById("s-history").hidden && String(node.clientWidth) !== node.dataset.width) drawHistory();
+  }).observe(node);
+}
+
+// Drawn at the container's pixel width, like the price and speed chart.
+function drawHistory() {
+  const node = document.getElementById("history");
+  const { runners, metrics } = historyView;
+  const metric = metrics.find((m) => m.key === document.getElementById("history-metric").value);
+  const series = historySeries(runners, metric);
+  const missing = runners.filter((r) => !series.some((s) => s.r === r));
+  node.replaceChildren();
+
+  const width = node.clientWidth;
+  node.dataset.width = width;
+  const height = Math.round(Math.min(Math.max(width * 0.45, 300), 460));
+  const pad = { top: 36, right: 16, bottom: 40, left: 64 };
+  const plotW = width - pad.left - pad.right;
+  const plotH = height - pad.top - pad.bottom;
+  const all = series.flatMap((s) => s.points);
+  const times = all.map((p) => Date.parse(p.at));
+  const values = all.map((p) => p.values[metric.key]);
+  const [t0, t1] = [Math.min(...times) - DAY / 2, Math.max(...times) + DAY / 2];
+  let yTicks, sy;
+  // A log scale can't show zero, so zeros sit on the smallest value above it.
+  const log = historyLog && Math.max(...values) > 0;
+  const floor = log ? Math.min(...values.filter((v) => v > 0)) : 0;
+  if (log) {
+    const [y0, y1] = [floor / 1.25, Math.max(...values) * 1.25];
+    yTicks = logTicks(y0, y1, 4);
+    sy = (v) => pad.top + (Math.log(y1 / Math.max(v, floor)) / Math.log(y1 / y0)) * plotH;
+  } else {
+    const yStep = niceStep(Math.max(...values) - Math.min(...values), 5);
+    const y0 = Math.floor(Math.min(...values) / yStep) * yStep;
+    const y1 = Math.max(Math.ceil(Math.max(...values) / yStep) * yStep, y0 + yStep);
+    yTicks = Array.from({ length: Math.round((y1 - y0) / yStep) + 1 }, (_, i) => Number((y0 + i * yStep).toPrecision(6)));
+    sy = (v) => pad.top + ((y1 - v) / (y1 - y0)) * plotH;
+  }
+  const sx = (t) => pad.left + ((t - t0) / (t1 - t0)) * plotW;
+  const tick = (v) => (metric.label.startsWith("$") ? compact(v, metric) : v.toLocaleString("en-US"));
+  const day = (t) => new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+
+  const chart = svg("svg", { width, height, viewBox: `0 0 ${width} ${height}`, role: "img", "aria-label": `${metric.label} for each runner over time` });
+  const grid = svg("g", { class: "axis" });
+  const dayStep = [1, 2, 7, 14, 28, 56].find((d) => (t1 - t0) / (d * DAY) <= plotW / 70) ?? 91;
+  for (let t = Math.ceil(t0 / DAY / dayStep) * dayStep * DAY; t <= t1; t += dayStep * DAY) {
+    grid.append(svg("line", { x1: sx(t), x2: sx(t), y1: pad.top, y2: pad.top + plotH }),
+      svg("text", { x: sx(t), y: pad.top + plotH + 18, "text-anchor": "middle" }, day(t)));
+  }
+  for (const v of yTicks) {
+    grid.append(svg("line", { x1: pad.left, x2: pad.left + plotW, y1: sy(v), y2: sy(v) }),
+      svg("text", { x: pad.left - 8, y: sy(v) + 4, "text-anchor": "end" }, tick(v)));
+  }
+  grid.append(svg("text", { class: "title", x: pad.left - 8, y: 16 }, `${metric.label} · ${metric.higher_is_better ? "higher" : "lower"} is better`));
+  chart.append(grid);
+
+  // A provider's second runner on a platform gets a dashed line, since they share a colour.
+  const seen = {};
+  const groups = series.map(({ r, points }) => {
+    const nth = (seen[r.provider] = (seen[r.provider] ?? -1) + 1);
+    const xy = points.map((p) => [sx(Date.parse(p.at)), sy(p.values[metric.key])]);
+    const g = svg("g", { class: "series", style: `--provider:${color(r.provider)}` },
+      xy.length > 1 ? svg("polyline", { class: nth ? "line dashed" : "line", points: xy.map((c) => c.join(",")).join(" ") }) : null,
+      ...points.map((p, i) => svg("a", { href: p.url, target: "_blank", rel: "noopener" },
+        svg("title", {}, `${r.provider_name} · ${r.label}\n${day(Date.parse(p.at))}: ${fmt(p.values[metric.key], metric)} · median of ${p.samples}`),
+        svg("circle", { class: "dot", cx: xy[i][0], cy: xy[i][1], r: 3.5 }))));
+    g.dataset.label = r.label;
+    return g;
+  });
+  chart.append(...groups);
+
+  const legend = el("ul", { className: "history-legend" }, ...series.map(({ r }, i) => {
+    const item = el("li", { title: r.label }, el("span", { className: groups[i].querySelector(".dashed") ? "key dashed" : "key", style: `--provider:${color(r.provider)}` }), r.provider_name);
+    item.addEventListener("mouseenter", () => {
+      chart.classList.add("focus");
+      groups[i].classList.add("on");
+    });
+    item.addEventListener("mouseleave", () => {
+      chart.classList.remove("focus");
+      groups[i].classList.remove("on");
+    });
+    return item;
+  }));
+  node.append(chart, legend);
+
+  const notes = ["Each dot is one benchmark run's median; hover for its value and click to open the run.",
+    "Only runs measured the same way as today's benchmark are shown."];
+  if (metric.key === "ci_cost") notes.push("Costs use today's list prices, so they change only when the time does.");
+  if (missing.length) notes.push(`No history yet: ${missing.map((r) => r.provider_name).join(", ")}.`);
+  node.append(el("p", { className: "caption scatter-notes", textContent: notes.join(" ") }));
+}
+
 // Miller projection in degree units, matching scripts/worldmap.py.
 function project([lat, lon]) {
   return [lon, (-180 / Math.PI) * 1.25 * Math.log(Math.tan(Math.PI / 4 + (0.4 * lat * Math.PI) / 180))];
@@ -912,6 +1054,7 @@ function render(data, platform, afterRender) {
   renderCustom(view);
   renderBoards(view);
   renderCompare(view);
+  renderHistory(view);
   renderMap(view, data.runners);
   renderErrors(view);
   renderCaveats(runners);
@@ -1005,7 +1148,7 @@ function enableSectionNav() {
     const line = nav.offsetHeight + 24;
     let current = -1;
     sections.forEach((s, i) => {
-      if (s.getBoundingClientRect().top <= line) current = i;
+      if (!s.hidden && s.getBoundingClientRect().top <= line) current = i;
     });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) current = sections.length - 1;
     if (current === shown) return;
@@ -1020,7 +1163,11 @@ function enableSectionNav() {
 
 async function main() {
   document.getElementById("static-results")?.remove();
-  const data = await (await fetch("data.json", { cache: "no-cache" })).json();
+  const [data, past] = await Promise.all([
+    fetch("data.json", { cache: "no-cache" }).then((r) => r.json()),
+    fetch("history.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+  ]);
+  historyData = past;
   color = (provider) => data.colors[provider];
   const version = Math.max(...data.benchmark_versions);
   Object.assign(document.getElementById("version"), { textContent: `v${version}`, title: `Benchmark version ${version}` });
@@ -1031,6 +1178,7 @@ async function main() {
   const applyVs = enableVsGithub(document.getElementById("benchmarks"));
   enableScatterLog();
   enableScatterResize();
+  enableHistory();
   document.querySelectorAll(".scroll").forEach(showOverflow);
   renderTabs(data, (platform) =>
     render(data, platform, () => {
