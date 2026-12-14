@@ -67,6 +67,7 @@
         <a href="#s-value">Price and speed</a>
         <a href="#s-leaderboards">Leaderboards</a>
         <a href="#s-compare">Compare</a>
+        <a href="#s-history">History</a>
         <a href="#s-runners">Runners</a>
         <a href="#s-locations">Locations</a>
         <a href="#questions">Questions</a>
@@ -113,6 +114,17 @@
       <p class="note">Two or three runners side by side, with how many times better or worse each is than the first. The link keeps your picks.</p>
       <div id="compare"></div>
     </section>
+    <section id="s-history" hidden>
+      <h2>History</h2>
+      <div class="table-tools chart-tools">
+        <p class="note">Each runner's median from every benchmark run, to show whether it got faster, slower or less steady over time.</p>
+        <span class="heat-controls">
+          <label class="toggle">Metric <select id="history-metric"></select></label>
+          <label class="toggle"><input type="checkbox" id="history-log"> Log scale</label>
+        </span>
+      </div>
+      <div id="history" class="scatter history"></div>
+    </section>
     <section id="s-runners">
       <h2>Runners</h2>
       <p class="note">What each provider's runner reported about itself. Compliance is what each provider states on its own site, linked to the source.</p>
@@ -145,6 +157,7 @@
         <a href="report.md">Markdown report</a>
         <a href="data.json">data.json</a>
         <a href="results.json">Raw results</a>
+        <a href="history.json">history.json</a>
         <a href="https://x.com/daniellockyer">@daniellockyer on 𝕏</a>
       </p>
       <p class="links">

@@ -414,6 +414,11 @@ jobs:
           path: docker
       - name: Add the Docker builds to the results
         run: python bench/docker.py merge docker results
+      # Kept as measured for the History chart, before a partial run's samples are merged into the stored ones.
+      - name: Add queue times to this run's samples
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python analyze/analyze.py --job-timing --json combined/run.json results >/dev/null
       - uses: actions/checkout@v7
         with:
           ref: gh-pages
@@ -438,7 +443,7 @@ jobs:
       - name: Publish to GitHub Pages
         if: ${{ github.ref == 'refs/heads/main' }}
         run: |
-          scripts/publish.sh combined/results.json pages
+          scripts/publish.sh combined/results.json combined/run.json pages
           cd pages
           git add -A
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \

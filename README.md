@@ -94,6 +94,12 @@ runners that already have a result at the current benchmark version.
 merges the results, adds queue times, rebuilds the [site](site/) from every
 stored result and refreshes the provider table above.
 
+Each run's samples are also archived as measured in `results/runs/` on
+`gh-pages`, and [`scripts/history.py`](scripts/history.py) turns the archive
+into the site's History chart, comparing only runs measured the same way.
+[`scripts/backfill_runs.py`](scripts/backfill_runs.py) rebuilt the archive for
+runs from before it existed out of the branch's git history.
+
 Run **Benchmark** from the Actions tab with `providers` (e.g. `depot,luxor`),
 `platforms` (e.g. `x64,arm64`),
 `repetitions` (default 3) and `force` (re-run runners that have results).
