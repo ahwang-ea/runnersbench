@@ -98,8 +98,6 @@ stored result and refreshes the provider table above.
 Each run's samples are also archived as measured in `results/runs/` on
 `gh-pages`, and [`scripts/history.py`](scripts/history.py) turns the archive
 into the site's History chart, comparing only runs measured the same way.
-[`scripts/backfill_runs.py`](scripts/backfill_runs.py) filled in the runs from
-before the archive existed, from their Actions artifacts.
 
 Run **Benchmark** from the Actions tab with `providers` (e.g. `depot,luxor`),
 `platforms` (e.g. `x64,arm64`),
