@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://runnersbench.com/</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq></url>
+  <url><loc>https://runnersbench.com/about</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://runnersbench.com/contact</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://runnersbench.com/privacy</loc><changefreq>monthly</changefreq></url>
 </urlset>

@@ -41,7 +41,22 @@
    "@id": "https://runnersbench.com/#website",
    "url": "https://runnersbench.com/",
    "name": "runnersbench",
-   "description": "Benchmarks of GitHub Actions runner providers."
+   "description": "Benchmarks of GitHub Actions runner providers.",
+   "publisher": {
+    "@id": "https://runnersbench.com/#author"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://runnersbench.com/#author",
+   "name": "Daniel Lockyer",
+   "url": "https://runnersbench.com/about",
+   "description": "Software engineer who builds and runs runnersbench, independent benchmarks of GitHub Actions runner providers.",
+   "jobTitle": "Software engineer",
+   "sameAs": [
+    "https://x.com/daniellockyer",
+    "https://github.com/daniellockyer"
+   ]
   },
   {
    "@type": "Dataset",
@@ -50,11 +65,9 @@
    "name": "GitHub Actions runner benchmarks",
    "description": "CPU, memory, disk, network, queue time, CI total time and cost for GitHub Actions runners from Archil, Avrea, Avrea (16 GB), Avrea (8 GB), Beam, Bitrise, Blacksmith, Buildkite, Celesto, Checklane, CircleCI, Depot, FlameWill, GitHub, Groundbox, Heaven, Homemade, Instabox, Jog, Jog (Max), Latchkey, Luxor, Monk CI, Namespace, Run Cloud, RunJob, Runloft, RunsOn, StarSling, Tuist, Ubicloud, WarpBuild, WarpBuild (xfast) and boat, on 4 vCPU Linux x64 and arm64 runners and Apple Silicon Macs.",
    "creator": {
-    "@type": "Person",
-    "name": "Daniel Lockyer",
-    "url": "https://x.com/daniellockyer"
+    "@id": "https://runnersbench.com/#author"
    },
-   "dateModified": "2026-12-16T02:07:04.119597+00:00",
+   "dateModified": "2026-12-16T21:30:56.313887+00:00",
    "isAccessibleForFree": true,
    "sameAs": "https://github.com/lockyer-labs/runnersbench",
    "keywords": [
@@ -237,8 +250,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="style.css?v=49693493545">
-  <script src="app.js?v=49693493545" defer></script>
+  <link rel="stylesheet" href="style.css?v=1797456656">
+  <script src="app.js?v=1797456656" defer></script>
 </head>
 <body>
   <header class="hero">
@@ -390,6 +403,11 @@
         <a href="results.json">Raw results</a>
         <a href="history.json">history.json</a>
         <a href="https://x.com/daniellockyer">@daniellockyer on 𝕏</a>
+      </p>
+      <p class="links">
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/privacy">Privacy</a>
       </p>
       <p class="links">
         <a href="https://polylane.com/use-cases/continuous-integration/?utm_source=runnersbench" data-simple-event="click_polylane" data-simple-event-placement="footer">Sponsor: Polylane for CI</a>
