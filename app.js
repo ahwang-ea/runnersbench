@@ -118,6 +118,12 @@ function renderCaveats(runners) {
   }
 }
 
+// The provider's name, linked to its website when providers.json has one.
+function providerLink(runner) {
+  if (!runner.website) return runner.provider_name;
+  return el("a", { className: "provider-link", href: runner.website, target: "_blank", rel: "noopener", textContent: runner.provider_name });
+}
+
 function swatch(runner) {
   return el("span", { className: "swatch", style: `background:${color(runner.provider)}` });
 }
@@ -170,7 +176,7 @@ function renderStats(data) {
       el("div", { className: "label", textContent: label }),
       el("div", { className: "value" }, fmt(winner.medians[key], metric), ...winners.map((r) => caveat(r, metric)),
         el("span", { className: "unit", textContent: metric.label.startsWith("$") ? "" : unit(metric) })),
-      el("div", { className: "who" }, ...winners.flatMap((r, i) => [i ? ", " : "", swatch(r), r.provider_name])),
+      el("div", { className: "who" }, ...winners.flatMap((r, i) => [i ? ", " : "", swatch(r), providerLink(r)])),
       feesLine(data.runners, metric)));
   }
 }
@@ -247,7 +253,7 @@ function renderTables(data) {
         return th;
       }))),
     el("tbody", {}, ...runners.map((r, i) => {
-      const name = el("th", { className: "runner", scope: "row", title: r.label }, swatch(r), r.provider_name);
+      const name = el("th", { className: "runner", scope: "row", title: r.label }, swatch(r), providerLink(r));
       name.dataset.col = r.label;
       const tr = el("tr", {}, name, ...metrics.map((m) => {
         const value = r.medians[m.key];
@@ -284,7 +290,7 @@ function renderTables(data) {
     runnersTable,
     headers,
     runners.map((r) => [
-      stacked([swatch(r), r.provider_name], r.label, "provider"),
+      stacked([swatch(r), providerLink(r)], r.label, "provider"),
       truncate([...new Set(r.cpu_models.map(cpuName))].join(", "), 26),
       textCell([r.vcpus, r.memory_gib && `${r.memory_gib} GiB`, r.disk_gb && `${r.disk_gb} GB`].filter(Boolean).join(" · ") || null),
       stacked([r.price_per_minute === null ? "–" : `$${r.price_per_minute}/min`, caveat(r) ?? ""], r.billing),
@@ -357,6 +363,8 @@ function enableHighlighting(node) {
   node.addEventListener("click", (e) => {
     const cell = e.shiftKey && e.target.closest("[data-row], [data-col]");
     if (!cell) return;
+    // Shift-clicking a provider's name highlights its row rather than opening the link in a new window.
+    e.preventDefault();
     getSelection().removeAllRanges();
     const { row, col } = cell.dataset;
     if (row && col) toggle(cells, `${row}|${col}`);
@@ -477,7 +485,7 @@ function renderCustom(data) {
     const marks = chosen.map((m) => caveat(r, m)).filter(Boolean);
     const rowClass = marks.length ? "row caveated" : entry === winner ? "row best" : "row";
     return el("div", { className: rowClass, title: [r.label, ...breakdown].join("\n") },
-      el("span", { className: "name" }, swatch(r), r.provider_name),
+      el("span", { className: "name" }, swatch(r), providerLink(r)),
       el("div", { className: "track" }, fill),
       el("span", { className: "val" }, String(Math.round(score * 100)), ...marks),
       ...chosen.map((m) => {
@@ -548,7 +556,7 @@ function renderBoards(data) {
         const rowClass = r === lowestWithFees(data.runners, metric) ? "row lowest-fees"
           : !eligible(r, metric) ? "row caveated" : value === top ? "row best" : "row";
         return el("div", { className: rowClass, title: `${r.label} · ${rangeText(r, metric)}` },
-          el("span", { className: "name" }, swatch(r), r.provider_name),
+          el("span", { className: "name" }, swatch(r), providerLink(r)),
           track,
           el("span", { className: "val" }, fmt(value, metric), caveat(r, metric), rowClass === "row lowest-fees"
             ? el("span", { className: "spread", textContent: "+ fees" })
@@ -792,7 +800,7 @@ function renderCompare(data) {
   table(
     tableNode,
     ["Metric", ...picked.map((r) => el("th", { className: "provider", style: `--provider:${color(r.provider)}` },
-      r.provider_name, el("span", { className: "sub", textContent: r.label })))],
+      providerLink(r), el("span", { className: "sub", textContent: r.label })))],
     groupedRows(metrics.filter((m) => picked.some((r) => r.medians[m.key] !== null)), picked.length + 1, (m) => {
       const values = picked.map((r) => (eligible(r, m) ? r.medians[m.key] : null)).filter((v) => v !== null);
       const top = values.length > 1 ? (m.higher_is_better ? Math.max(...values) : Math.min(...values)) : null;
@@ -1015,7 +1023,7 @@ function renderMap(data, everyRunner) {
     for (const city of marker.cities) {
       const item = el("li", {},
         el("span", { className: "where", textContent: city.name }),
-        el("span", { className: "who" }, ...city.runners.map((r) => el("span", { className: "nowrap" }, swatch(r), r.provider_name))));
+        el("span", { className: "who" }, ...city.runners.map((r) => el("span", { className: "nowrap" }, swatch(r), providerLink(r)))));
       item.dataset.marker = i;
       list.append(item);
     }

@@ -72,6 +72,8 @@ body {
 .wrap { max-width: 1240px; margin: 0 auto; padding: 0 48px; }
 a { color: var(--link); text-underline-offset: 3px; }
 code { font-family: var(--mono); font-size: 0.85em; }
+.provider-link { color: inherit; text-decoration-color: color-mix(in srgb, currentColor 30%, transparent); }
+.provider-link:hover { text-decoration-color: currentColor; }
 
 /* Hero */
 
