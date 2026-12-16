@@ -197,7 +197,7 @@ def results_html(data):
         parts.append(f"        <h3>{escape(label)}</h3>")
         parts.append('        <div class="scroll"><table>')
         parts.append("          <thead><tr>" + "".join(f"<th>{escape(h)}</th>" for h in header) + "</tr></thead>")
-        cells = [[f'<a href="{escape(r["website"])}">{escape(row[0])}</a>' if r.get("website") else escape(row[0])]
+        cells = [[f'<a href="{escape(r["website"])}" rel="nofollow">{escape(row[0])}</a>' if r.get("website") else escape(row[0])]
                  + [escape(c) for c in row[1:]] for r, row in zip(order, rows)]
         parts.append("          <tbody>" + "".join("<tr>" + "".join(f"<td>{c}</td>" for c in row) + "</tr>" for row in cells) + "</tbody>")
         parts.append("        </table></div>")
