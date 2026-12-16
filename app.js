@@ -118,10 +118,10 @@ function renderCaveats(runners) {
   }
 }
 
-// The provider's name, linked to its website when providers.json has one.
+// The provider's name, linked to its website when providers.json has one. nofollow, so the links pass no search ranking.
 function providerLink(runner) {
   if (!runner.website) return runner.provider_name;
-  return el("a", { className: "provider-link", href: runner.website, target: "_blank", rel: "noopener", textContent: runner.provider_name });
+  return el("a", { className: "provider-link", href: runner.website, target: "_blank", rel: "nofollow noopener", textContent: runner.provider_name });
 }
 
 function swatch(runner) {
@@ -321,7 +321,7 @@ function cpuName(model) {
 function complianceCell(entry) {
   const parts = complianceParts(entry);
   if (!parts.length) return el("td", { className: "muted", textContent: "–", title: entry?.note ?? "No claim found on the provider's site" });
-  const link = el("a", { href: entry.source, title: entry.note ?? "As stated by the provider" },
+  const link = el("a", { href: entry.source, rel: "nofollow", title: entry.note ?? "As stated by the provider" },
     ...parts.flatMap((part, i) => (i ? [el("br"), part] : [part])));
   return el("td", { className: entry.soc2 === "In progress" ? "muted" : "" }, link);
 }
