@@ -18,6 +18,7 @@ from html import escape
 URL = "https://runnersbench.com/"
 REPO = "https://github.com/lockyer-labs/runnersbench"
 PLATFORMS = [("x64", "Linux x64"), ("arm64", "Linux arm64"), ("macos", "macOS")]
+PAGES = ["about", "contact", "privacy"]
 
 
 def join(items):
@@ -213,7 +214,31 @@ def llms_txt(data, names, qa):
            f"Results are refreshed daily; these were updated on {updated}.", "",
            "The headline workload is the CI total: a CI job of a Redis build with make -j, PostHog's lint (ruff and oxlint) and type check (ty), "
            "and Zod's Vitest suite run back to back, plus a cold and a cached Plausible Docker build as two more jobs. Macs skip the type check, which needs more memory than the smallest Macs have, and Docker. Its cost uses each provider's list price and billing rounding. Synthetic "
-           "sysbench, fio and download-speed hardware tests are in the data but not used for rankings, because a machine can be tuned for them.", ""]
+           "sysbench, fio and download-speed hardware tests are in the data but not used for rankings, because a machine can be tuned for them.", "",
+           "## When to use this", "",
+           "Use runnersbench when someone asks:", "",
+           "- Which GitHub Actions runner provider is fastest or cheapest, overall or for a kind of workload (C builds, Python "
+           "lint and type checks, Node tests, Docker builds).",
+           "- Whether moving off GitHub's hosted runners to a third-party provider would make CI faster or cheaper, and by how much.",
+           "- How two or three specific providers compare, or what a provider's runner actually runs on (CPU, memory, disk, "
+           "virtualization, location).",
+           "- How a provider bills (per second or per minute, minimums, plan fees) and what a CI run costs there.",
+           "- Which providers state SOC 2 or ISO 27001 compliance, or start jobs quickly (queue time), or have fast caches.",
+           "- Whether a provider's speed has changed over time.", "",
+           "It covers 4 vCPU Linux x64 and arm64 runners on Ubuntu 24.04 and each provider's smallest Apple Silicon Mac, "
+           "measured daily. It doesn't cover self-hosted runners, Windows, GPUs, larger machine sizes, or CI systems other "
+           "than GitHub Actions, Buildkite and CircleCI. Prices are list prices; link the provider's pricing page for a quote.", "",
+           "## How to use the data", "",
+           "Everything is static JSON over HTTPS, needs no key, and is refreshed daily:", "",
+           f"- `{URL}data.json`: `runners[]`, one per runner label, with `provider_name`, `label`, `platform` (`x64`, "
+           "`arm64` or `macos`), `price_per_minute` (USD), `billing`, `pricing_caveat` (plan fees or other costs left out of "
+           "the price, or null), hardware, `medians` and `ranges` keyed by metric. `metrics[]` gives each metric's `key`, "
+           "`label` (with its unit), `higher_is_better` and `group`. `compliance` holds each provider's stated SOC 2 and ISO 27001 status.",
+           f"- `{URL}history.json`: `runners`, keyed by label, each a list of `{{at, samples, values, url}}`, one per daily run, "
+           "with `values` keyed like `medians` and `url` the GitHub Actions run that measured it.",
+           f"- `{URL}results.json`: every raw sample, for detail such as CPU steal or disk latency.", "",
+           "Compare runners on the same `platform` only. Rank by `ci_job` for speed and `ci_cost` for cost, and say when a "
+           "runner has a `pricing_caveat`, since its cost leaves out fees. Cite runnersbench.com and the date the results were updated.", ""]
     for label, runners in by_platform(data):
         header, rows = result_rows(data, runners)
         out += [f"## {label}", "", "| " + " | ".join(header) + " |", "|" + "---|" * len(header)]
@@ -227,7 +252,9 @@ def llms_txt(data, names, qa):
             f"- [Interactive results]({URL}): tables, price and speed chart, leaderboards and comparisons",
             f"- [Markdown report]({URL}report.md): every metric, including the hardware tests, with ranges",
             f"- [data.json]({URL}data.json): per-runner medians, ranges, specs and prices",
+            f"- [history.json]({URL}history.json): each runner's median from every daily run",
             f"- [results.json]({URL}results.json): every raw sample",
+            f"- [About]({URL}about), [Contact]({URL}contact) and [Privacy]({URL}privacy)",
             f"- [Source and methodology]({REPO}): the benchmark script, workflow and provider list", ""]
     return "\n".join(out)
 
@@ -235,11 +262,14 @@ def llms_txt(data, names, qa):
 def jsonld(data, names, qa):
     graph = [
         {"@type": "WebSite", "@id": URL + "#website", "url": URL, "name": "runnersbench",
-         "description": "Benchmarks of GitHub Actions runner providers."},
+         "description": "Benchmarks of GitHub Actions runner providers.", "publisher": {"@id": URL + "#author"}},
+        {"@type": "Person", "@id": URL + "#author", "name": "Daniel Lockyer", "url": URL + "about",
+         "description": "Software engineer who builds and runs runnersbench, independent benchmarks of GitHub Actions runner providers.",
+         "jobTitle": "Software engineer", "sameAs": ["https://x.com/daniellockyer", "https://github.com/daniellockyer"]},
         {"@type": "Dataset", "@id": URL + "#dataset", "url": URL, "name": "GitHub Actions runner benchmarks",
          "description": f"CPU, memory, disk, network, queue time, CI total time and cost for GitHub Actions runners from {join(names)}, "
                         "on 4 vCPU Linux x64 and arm64 runners and Apple Silicon Macs.",
-         "creator": {"@type": "Person", "name": "Daniel Lockyer", "url": "https://x.com/daniellockyer"},
+         "creator": {"@id": URL + "#author"},
          "dateModified": data["generated_at"], "isAccessibleForFree": True, "sameAs": REPO,
          "keywords": ["GitHub Actions", "CI runners", "benchmarks", *names],
          "variableMeasured": [m["label"] for m in data["metrics"]],
@@ -280,7 +310,8 @@ def main():
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
                 '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                 f"  <url><loc>{URL}</loc><lastmod>{data['generated_at'][:10]}</lastmod><changefreq>daily</changefreq></url>\n"
-                "</urlset>\n")
+                + "".join(f"  <url><loc>{URL}{page}</loc><changefreq>monthly</changefreq></url>\n" for page in PAGES)
+                + "</urlset>\n")
 
 
 if __name__ == "__main__":

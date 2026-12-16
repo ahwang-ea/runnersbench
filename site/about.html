@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About · runnersbench</title>
+  <meta name="description" content="Who runs runnersbench, how the GitHub Actions runner benchmarks are measured, and how the site stays independent of the providers it compares.">
+  <link rel="canonical" href="https://runnersbench.com/about">
+  <meta name="author" content="Daniel Lockyer">
+  <meta name="theme-color" content="#2b3445">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="alternate" type="text/markdown" href="/llms.txt" title="Results for language models">
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "AboutPage", "url": "https://runnersbench.com/about", "name": "About runnersbench",
+   "isPartOf": {"@id": "https://runnersbench.com/#website"}, "about": {"@id": "https://runnersbench.com/#author"}}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <nav>
+        <a class="brand home" href="/">runnersbench</a>
+        <span class="links-top">
+          <a href="/">Results</a>
+          <a href="https://github.com/lockyer-labs/runnersbench">GitHub</a>
+        </span>
+      </nav>
+      <h1>About</h1>
+      <p class="lede page-lede">Independent, open-source benchmarks of GitHub Actions runner providers.</p>
+    </div>
+  </header>
+  <main class="wrap prose">
+    <section>
+      <h2>What this is</h2>
+      <p>runnersbench measures how fast hosted CI runners are and what a CI run costs on each of them. Every runner, from GitHub's own to dozens of third-party providers, runs the same benchmark script at the same moment, three times over, every day. The site publishes the median and the spread of those runs, along with each runner's hardware as it reports itself, its list price and how the provider rounds a job's duration when billing.</p>
+      <p>The headline numbers come from real workloads rather than synthetic tests: a Redis build, PostHog's lint and type check, Zod's test suite and a cold and a cached Docker build of Plausible Analytics. Synthetic CPU, memory, disk and network tests are published too, but they aren't used for rankings, because a machine can be tuned for them. Linux runners are compared at 4 vCPUs on Ubuntu 24.04; Macs at each provider's smallest Apple Silicon size on macOS 26.</p>
+    </section>
+    <section>
+      <h2>Who runs it</h2>
+      <p>runnersbench is built and run by <a href="https://x.com/daniellockyer">Daniel Lockyer</a>, a software engineer, under Lockyer Labs. Rankings come only from the measured results: every runner runs the same script, and the site ranks them by the same rules.</p>
+    </section>
+    <section>
+      <h2>Independence and sponsorship</h2>
+      <p>The site is sponsored by <a href="https://go.polylane.com/runnersbench">Polylane</a>, which is shown in the header and footer. Polylane is not one of the benchmarked runner providers and has no say over what is measured or how results are shown.</p>
+      <p>Providers can suggest changes like anyone else, through pull requests and issues on GitHub, for example to correct a price or to use their own Docker layer cache. Every change is reviewed against one rule: measure what a customer would get from the provider's documented, generally available product. All of the code, every provider entry and every raw result are public, so any number on the site can be checked and reproduced.</p>
+    </section>
+    <section>
+      <h2>Methodology and data</h2>
+      <p>The full methodology, the benchmark script and the list of providers with their prices and sources are in the <a href="https://github.com/lockyer-labs/runnersbench">GitHub repository</a>. The results are available as <a href="/data.json">data.json</a> (medians per runner), <a href="/history.json">history.json</a> (each runner's median from every run), <a href="/results.json">results.json</a> (every raw sample) and a <a href="/report.md">Markdown report</a>. There is also an <a href="/llms.txt">llms.txt</a> summary for AI assistants. The code and data are MIT licensed.</p>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <p class="links">
+        <a href="/">Results</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/privacy">Privacy</a>
+        <a href="https://github.com/lockyer-labs/runnersbench">Source and methodology</a>
+      </p>
+    </div>
+  </footer>
+  <!-- 100% privacy-first analytics -->
+  <script async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
+</body>
+</html>
