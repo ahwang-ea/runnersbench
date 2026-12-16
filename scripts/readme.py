@@ -24,7 +24,8 @@ def compliance(entry):
 def table(data):
     names, platforms = {}, {}
     for r in data["runners"]:
-        names[r["provider"]] = re.sub(r" \(.*\)$", "", r["provider_name"])
+        name = re.sub(r" \(.*\)$", "", r["provider_name"])
+        names[r["provider"]] = f"[{name}]({r['website']})" if r.get("website") else name
         platforms.setdefault(r["provider"], set()).add(r["platform"])
     rows = ["| | Provider | " + " | ".join(label for _, label in PLATFORMS) + " | Compliance |",
             "|---|---|" + ":-:|" * len(PLATFORMS) + "---|"]

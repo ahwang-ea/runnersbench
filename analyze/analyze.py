@@ -393,7 +393,10 @@ def main():
     summary = summarise(results)
     if args.providers:
         with open(args.providers) as f:
-            summary["compliance"] = json.load(f).get("compliance", {})
+            providers = json.load(f)
+        summary["compliance"] = providers.get("compliance", {})
+        for runner in summary["runners"]:
+            runner["website"] = providers.get("websites", {}).get(runner["provider"])
     if args.summary:
         with open(args.summary, "w") as f:
             json.dump(summary, f, indent=1)

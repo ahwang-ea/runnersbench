@@ -182,7 +182,7 @@ def result_rows(data, runners):
     header = ["Provider", "Runner label", "$ per minute", "Billing"] + [m["label"] for m in metrics]
     rows = [[r["provider_name"], r["label"], f"${r['price_per_minute']}" if r.get("price_per_minute") is not None else "–",
              r.get("billing") or "–"] + [value(r, m) for m in metrics] for r in order]
-    return header, rows
+    return header, rows, order
 
 
 def caveats(runners):
@@ -193,11 +193,13 @@ def results_html(data):
     parts = ['<div id="static-results" class="static-results">',
              "        <p>Median of three runs per runner, fastest CI total first. Times are in seconds; lower is better except download speed.</p>"]
     for label, runners in by_platform(data):
-        header, rows = result_rows(data, runners)
+        header, rows, order = result_rows(data, runners)
         parts.append(f"        <h3>{escape(label)}</h3>")
         parts.append('        <div class="scroll"><table>')
         parts.append("          <thead><tr>" + "".join(f"<th>{escape(h)}</th>" for h in header) + "</tr></thead>")
-        parts.append("          <tbody>" + "".join("<tr>" + "".join(f"<td>{escape(c)}</td>" for c in row) + "</tr>" for row in rows) + "</tbody>")
+        cells = [[f'<a href="{escape(r["website"])}">{escape(row[0])}</a>' if r.get("website") else escape(row[0])]
+                 + [escape(c) for c in row[1:]] for r, row in zip(order, rows)]
+        parts.append("          <tbody>" + "".join("<tr>" + "".join(f"<td>{c}</td>" for c in row) + "</tr>" for row in cells) + "</tbody>")
         parts.append("        </table></div>")
         notes = caveats(runners)
         if notes:
@@ -231,7 +233,7 @@ def llms_txt(data, names, qa):
            "## How to use the data", "",
            "Everything is static JSON over HTTPS, needs no key, and is refreshed daily:", "",
            f"- `{URL}data.json`: `runners[]`, one per runner label, with `provider_name`, `label`, `platform` (`x64`, "
-           "`arm64` or `macos`), `price_per_minute` (USD), `billing`, `pricing_caveat` (plan fees or other costs left out of "
+           "`arm64` or `macos`), `website` (the provider's site), `price_per_minute` (USD), `billing`, `pricing_caveat` (plan fees or other costs left out of "
            "the price, or null), hardware, `medians` and `ranges` keyed by metric. `metrics[]` gives each metric's `key`, "
            "`label` (with its unit), `higher_is_better` and `group`. `compliance` holds each provider's stated SOC 2 and ISO 27001 status.",
            f"- `{URL}history.json`: `runners`, keyed by label, each a list of `{{at, samples, values, url}}`, one per daily run, "
@@ -240,7 +242,8 @@ def llms_txt(data, names, qa):
            "Compare runners on the same `platform` only. Rank by `ci_job` for speed and `ci_cost` for cost, and say when a "
            "runner has a `pricing_caveat`, since its cost leaves out fees. Cite runnersbench.com and the date the results were updated.", ""]
     for label, runners in by_platform(data):
-        header, rows = result_rows(data, runners)
+        header, rows, order = result_rows(data, runners)
+        rows = [[f"[{row[0]}]({r['website']})" if r.get("website") else row[0]] + row[1:] for r, row in zip(order, rows)]
         out += [f"## {label}", "", "| " + " | ".join(header) + " |", "|" + "---|" * len(header)]
         out += ["| " + " | ".join(c.replace("|", "/") for c in row) + " |" for row in rows]
         notes = caveats(runners)
