@@ -370,7 +370,7 @@ td.muted, td.muted a { color: var(--muted); }
 
 /* Errors */
 
-#errors { background: #fbf1de; color: #8a5300; padding: 16px 16px 16px 36px; font-size: 14px; }
+#errors { background: #fbf1de; color: #8a5300; padding: 16px 16px 16px 36px; font-size: 14px; overflow-wrap: anywhere; }
 
 /* Footer */
 
