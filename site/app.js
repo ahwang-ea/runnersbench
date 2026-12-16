@@ -1139,6 +1139,31 @@ function enableVsGithub(node) {
   return apply;
 }
 
+const AGENT_PROMPT = `Help me choose a GitHub Actions runner provider, using the independent benchmarks at https://runnersbench.com.
+
+1. Read https://runnersbench.com/llms.txt for what the benchmarks measure and how to use the data, then fetch https://runnersbench.com/data.json for the latest results.
+2. Look at this repository's workflows in .github/workflows (and recent runs, if you can see them) to work out which platforms I use (Linux x64, Linux arm64, macOS), what my jobs do (builds, tests, linting, Docker builds), roughly how long they take and how often they run.
+3. Recommend the provider that fits best, with a fastest option and a cheapest option if they differ, and compare them with GitHub's own runners. Only compare runners on the same platform.
+4. Estimate my monthly cost on each, taking each provider's billing rounding and minimums into account, and point out any plan fees or other costs (pricing_caveat).
+5. Mention queue times, cache and Docker build speed, compliance (SOC 2, ISO 27001) and anything that would make switching harder, such as the runs-on labels I'd need to change.
+
+Link to each provider's website and say which date the results are from.`;
+
+function enableAgentPrompt() {
+  const button = document.getElementById("agent-copy");
+  const label = button.textContent;
+  button.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(AGENT_PROMPT);
+      button.textContent = "Copied: paste it into your agent";
+    } catch {
+      // Without clipboard access (an insecure context or a denied permission), show the prompt to copy by hand.
+      prompt("Copy this prompt for your AI agent:", AGENT_PROMPT);
+    }
+    setTimeout(() => (button.textContent = label), 2500);
+  });
+}
+
 // Scrolls without touching location.hash, which holds the selected platform tab.
 function enableSectionNav() {
   const nav = document.querySelector(".section-nav");
@@ -1170,6 +1195,7 @@ function enableSectionNav() {
 }
 
 async function main() {
+  enableAgentPrompt();
   document.getElementById("static-results")?.remove();
   const [data, past] = await Promise.all([
     fetch("data.json", { cache: "no-cache" }).then((r) => r.json()),
