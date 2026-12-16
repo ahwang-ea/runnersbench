@@ -93,6 +93,11 @@ main section { scroll-margin-top: 64px; }
 .links-top a:hover { color: var(--hero-fg); }
 h1 { font: 500 64px/1.05 var(--display); letter-spacing: -0.02em; margin: 0 0 16px; }
 .lede { color: var(--hero-text); max-width: 80ch; margin: 0 0 40px; }
+.agent-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: -20px 0 40px; }
+.agent-copy { font: 500 14px var(--body); padding: 8px 16px; border: 1px solid var(--accent); border-radius: 999px; background: var(--accent); color: var(--on-accent); cursor: pointer; }
+.agent-copy:hover { filter: brightness(1.15); }
+.agent-copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.agent-hint { font-size: 13px; color: var(--hero-soft); }
 .stats-for { font: 500 13px var(--body); color: var(--hero-soft); margin: 0 0 12px; }
 .platforms { margin-top: 24px; }
 .platforms + main > section:first-child { margin-top: 36px; }
