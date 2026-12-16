@@ -1,6 +1,6 @@
 # runnersbench
 
-> Independent, open-source benchmarks of 34 GitHub Actions runner providers (Archil, Avrea, Avrea (16 GB), Avrea (8 GB), Beam, Bitrise, Blacksmith, Buildkite, Celesto, Checklane, CircleCI, Depot, FlameWill, GitHub, Groundbox, Heaven, Homemade, Instabox, Jog, Jog (Max), Latchkey, Luxor, Monk CI, Namespace, Run Cloud, RunJob, Runloft, RunsOn, StarSling, Tuist, Ubicloud, WarpBuild, WarpBuild (xfast) and boat), run side by side on 4 vCPU Linux x64 and arm64 runners and each provider's smallest Apple Silicon Mac. Results are refreshed daily; these were updated on 14 December 2026.
+> Independent, open-source benchmarks of 34 GitHub Actions runner providers (Archil, Avrea, Avrea (16 GB), Avrea (8 GB), Beam, Bitrise, Blacksmith, Buildkite, Celesto, Checklane, CircleCI, Depot, FlameWill, GitHub, Groundbox, Heaven, Homemade, Instabox, Jog, Jog (Max), Latchkey, Luxor, Monk CI, Namespace, Run Cloud, RunJob, Runloft, RunsOn, StarSling, Tuist, Ubicloud, WarpBuild, WarpBuild (xfast) and boat), run side by side on 4 vCPU Linux x64 and arm64 runners and each provider's smallest Apple Silicon Mac. Results are refreshed daily; these were updated on 16 December 2026.
 
 The headline workload is the CI total: a CI job of a Redis build with make -j, PostHog's lint (ruff and oxlint) and type check (ty), and Zod's Vitest suite run back to back, plus a cold and a cached Plausible Docker build as two more jobs. Macs skip the type check, which needs more memory than the smallest Macs have, and Docker. Its cost uses each provider's list price and billing rounding. Synthetic sysbench, fio and download-speed hardware tests are in the data but not used for rankings, because a machine can be tuned for them.
 
@@ -8,38 +8,38 @@ The headline workload is the CI total: a CI job of a Redis build with make -j, P
 
 | Provider | Runner label | $ per minute | Billing | CI total (s) | $ for CI total | Zod tests (s) | PostHog type check (s) | PostHog lint (s) | Redis build (s) | Plausible Docker build (s) | Plausible Docker build, cached (s) | Queue (s) | Package install (s) | Cache restore 1 GB (s) | Cache save 1 GB (s) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Namespace | nscloud-ubuntu-24.04-amd64-4x8 | $0.004 | per minute, rounded up after 15 s, 1 min minimum | 199 | $0.0160 | 30.4 | 16.5 | 4.8 | 22.5 | 105 | 20.4 | 7.0 | 4.3 | 5.3 | 4.4 |
-| Avrea (16 GB) | avrea-ubuntu-24.04-4-vcpu | $0.008 | per second | 213 | $0.0285 | 32.1 | 15.7 | 5.0 | 23.0 | 113 | 22.7 | 10.0 | 3.9 | 2.9 | 4.1 |
-| Avrea (8 GB) | avrea-ubuntu-24.04-4-vcpu-8gb | $0.006 | per second | 214 | $0.0215 | 32.7 | 17.9 | 5.0 | 23.0 | 112 | 22.7 | 13.0 | 3.9 | 3.2 | 4.0 |
-| Luxor | luxor-ubuntu-medium-4c-8g | $0.008 | per second | 216 | $0.0291 | 33.2 | 19.8 | 5.7 | 23.2 | 112 | 22.2 | 7.0 | 2.9 | 2.0 | 2.4 |
-| RunsOn | runs-on/fleet=ubuntu-x64/env=bench | $0.0027 | per second, 1 min minimum | 229 | $0.0121* | 32.7 | 19.7 | 5.0 | 27.0 | 125 | 22.6 | 17.0 | 5.1 | 1.3 | 2.1 |
-| Tuist | tuist-linux-large | $0.0048 | per second | 232 | $0.0186 | 33.4 | 18.8 | 4.8 | 23.3 | 127 | 26.2 | 10.0 | 2.3 | 1.9 | 2.2 |
-| Depot | depot-ubuntu-24.04-4 | $0.012 | per second | 247 | $0.0498* | 38.0 | 20.7 | 6.2 | 29.8 | 141 | 13.3 | 3.0 | 3.6 | 2.9 | 2.4 |
-| Jog (Max) | jog-max-4vcpu | $0.0048 | per second | 252 | $0.0203 | 33.0 | 19.0 | 5.5 | 25.8 | 128 | 37.0 | 24.0 | 21.4 | 4.1 | 14.6 |
-| boat | boat | $0.0035 | per second | 268 | $0.0158* | 36.7 | 19.8 | 5.3 | 26.2 | 142 | 33.8 | 8.0 | 6.5 | 2.3 | 13.7 |
-| Checklane | checklane-4vcpu-ubuntu-2404 | $0.004 | per second | 272 | $0.0183 | 34.8 | 19.1 | 5.7 | 24.8 | 146 | 39.9 | 6.0 | 3.1 | 1.8 | 1.7 |
-| Ubicloud | ubicloud-standard-4 | $0.004 | per minute, rounded up | 292 | $0.0280 | 48.4 | 28.7 | 7.9 | 38.3 | 137 | 31.5 | 13.0 | 10.4 | 9.0 | 8.8 |
-| Blacksmith | blacksmith-4vcpu-ubuntu-2404 | $0.008 | per minute, rounded up | 319 | $0.0560 | 47.6 | 41.9 | 8.5 | 40.4 | 143 | 30.8 | 11.0 | 20.5 | 2.8 | 2.8 |
-| Beam | beam-4vcpu-ubuntu-2404 | $0.006 | per second | 335 | $0.0336 | 32.1 | 18.0 | 4.8 | 30.3 | 128 | 126 | 7.0 | 6.7 | 16.2 | 5.6 |
-| WarpBuild (xfast) | warp-ubuntu-2404-x64-2x-xfast | $0.006 | per minute, rounded up | 415 | $0.0480 | 49.8 | 25.9 | 7.6 | 36.7 | 144 | 156 | 16.0 | 6.0 | 41.0 | 8.6 |
-| Instabox | instabox-medium | $0.000567 | per second | 451 | $0.0043* | 41.6 | 28.7 | 6.2 | 28.2 | 293 | 53.1 | 12.0 | 6.4 | 14.1 | 6.7 |
-| Celesto | celesto-large | $0.00133333 | per second | 477 | $0.0106 | 69.9 | 34.5 | 9.9 | 44.2 | 195 | 72.0 | 12.0 | 3.3 | 11.8 | 7.1 |
-| RunJob | puzl-ubuntu-24.04 | – | per second | 512 | – | 50.6 | 30.4 | 5.6 | 27.6 | 305 | 93.4 | 12.0 | 26.3 | 26.5 | 8.3 |
-| Run Cloud | runcloud-standard-4 | $0.00138888 | per second | 526 | $0.0122 | 64.3 | 40.5 | 10.8 | 46.3 | 284 | 87.9 | 23.0 | 11.7 | 17.4 | 20.2 |
-| Heaven | heaven-4vcpu-ubuntu-2404 | $0.001333 | per second, 1 min minimum | 545 | $0.0122 | 52.4 | 37.2 | 9.9 | 44.4 | 201 | 193 | 4.0 | 5.9 | 12.0 | 8.2 |
-| GitHub | ubuntu-24.04 | $0.012 | per minute, rounded up | 553 | $0.1320* | 56.7 | 38.6 | 10.4 | 59.7 | 186 | 207 | 4.0 | 26.0 | 6.1 | 4.8 |
-| Runloft | runloft-ubuntu-24.04-4cpu | $0.006 | per second | 554 | $0.0556 | 68.9 | 45.8 | 10.9 | 44.0 | 308 | 70.1 | 43.0 | 12.1 | 8.5 | 12.3 |
-| Homemade | homemade-small | $0.00054 | per second | 609 | $0.0055* | 81.5 | 52.0 | 12.5 | 49.1 | 335 | 71.6 | 52.0 | 16.7 | 9.9 | 10.3 |
-| Latchkey | latchkey-medium | $0.005 | per minute, rounded up | 722 | $0.0700* | 76.2 | 49.9 | 13.6 | 90.2 | 242 | 247 | 50.0 | 47.1 | 5.9 | 4.5 |
-| Archil | archil-ubuntu-24.04-4cpu | $0.009 | per minute, rounded up | – | – | 37.3 | 24.3 | 5.9 | 26.5 | 134 | – | 9.0 | 7.8 | 19.7 | 5.6 |
-| Bitrise | bitrise-runner-linux-x64 | $0.0125 | per minute, rounded up | – | – | 52.6 | 28.7 | 8.0 | 41.9 | 160 | – | 26.0 | 9.9 | 9.9 | 8.2 |
-| Buildkite | buildkite-linux-amd64-4x16 | $0.016 | per second | – | – | 50.8 | 39.0 | 8.9 | 38.1 | 179 | – | 12.3 | 9.5 | 20.9 | 17.1 |
-| CircleCI | circleci-linux-x86-large | $0.012 | per second | – | – | 74.4 | 50.7 | 14.6 | 63.0 | – | – | 1.3 | 16.3 | 3.3 | 3.7 |
-| Groundbox | groundbox-4vcpu | $0.007 | per second | – | – | 89.3 | 26.4 | 5.9 | 31.3 | 198 | – | 12.0 | 6.9 | – | 1.8 |
-| Jog | jog-4vcpu | $0.0024 | per second | – | – | – | 23.9 | 6.6 | 25.1 | 166 | 53.2 | 25.0 | 10.0 | 4.2 | 17.2 |
-| Monk CI | monkci-ubuntu-24.04-4 | $0.008 | per minute, rounded up | – | – | 47.3 | 30.4 | 8.7 | 40.4 | 153 | – | 6.0 | 10.8 | 10.2 | 30.8 |
-| StarSling | starsling-ubuntu-24.04 | $0.008 | per second | – | – | 34.9 | 22.1 | 5.3 | 26.7 | 164 | – | 11.0 | 9.5 | 36.9 | 12.1 |
-| WarpBuild | warp-ubuntu-2404-x64-4x | $0.008 | per minute, rounded up | – | – | 43.7 | 23.8 | 7.4 | 32.9 | 135 | – | 14.0 | 5.2 | 37.3 | 6.2 |
+| Avrea (16 GB) | avrea-ubuntu-24.04-4-vcpu | $0.008 | per second | 205 | $0.0276 | 31.1 | 15.8 | 4.8 | 22.7 | 107 | 23.1 | 12.0 | 3.3 | 2.3 | 4.2 |
+| Avrea (8 GB) | avrea-ubuntu-24.04-4-vcpu-8gb | $0.006 | per second | 206 | $0.0208 | 31.2 | 16.2 | 5.0 | 22.7 | 107 | 22.4 | 12.0 | 3.3 | 2.5 | 3.9 |
+| RunsOn | runs-on/fleet=ubuntu-x64/env=bench | $0.0027 | per second, 1 min minimum | 213 | $0.0113* | 32.2 | 18.1 | 4.8 | 26.8 | 107 | 22.8 | 15.0 | 5.2 | 1.3 | 2.1 |
+| Luxor | luxor-ubuntu-medium-4c-8g | $0.008 | per second | 221 | $0.0296 | 33.3 | 19.6 | 5.7 | 23.1 | 117 | 22.2 | 6.0 | 3.0 | 1.9 | 2.6 |
+| Depot | depot-ubuntu-24.04-4 | $0.012 | per second | 227 | $0.0456* | 38.0 | 24.2 | 5.7 | 26.4 | 126 | 6.0 | 2.0 | 3.4 | 3.5 | 2.5 |
+| Namespace | nscloud-ubuntu-24.04-amd64-4x8 | $0.004 | per minute, rounded up after 15 s, 1 min minimum | 227 | $0.0200 | 30.6 | 16.9 | 4.8 | 22.8 | 130 | 20.4 | 6.0 | 3.5 | 4.6 | 4.1 |
+| Jog (Max) | jog-max-4vcpu | $0.0048 | per second | 248 | $0.0199 | 36.6 | 21.6 | 5.7 | 24.0 | 145 | 12.5 | 52.0 | 3.4 | 2.7 | 15.7 |
+| Tuist | tuist-linux-large | $0.0048 | per second | 250 | $0.0202 | 33.4 | 17.9 | 4.8 | 23.2 | 134 | 33.6 | 12.0 | 2.5 | 1.4 | 2.2 |
+| Blacksmith | blacksmith-4vcpu-ubuntu-2404 | $0.008 | per minute, rounded up | 250 | $0.0480 | 35.2 | 19.2 | 5.3 | 27.9 | 133 | 23.4 | 8.0 | 20.5 | 2.7 | 2.5 |
+| Checklane | checklane-4vcpu-ubuntu-2404 | $0.004 | per second | 252 | $0.0169 | 37.4 | 18.6 | 5.3 | 23.9 | 133 | 32.2 | 6.0 | 3.0 | 1.6 | 1.4 |
+| Groundbox | groundbox-4vcpu | $0.007 | per second | 256 | $0.0301 | 34.9 | 21.7 | 5.9 | 28.4 | 124 | 37.0 | 7.0 | 4.9 | 1.5 | 2.3 |
+| Jog | jog-4vcpu | $0.0024 | per second | 266 | $0.0107 | 41.2 | 25.5 | 6.6 | 28.3 | 154 | 12.1 | 24.0 | 17.6 | 3.2 | 15.4 |
+| Ubicloud | ubicloud-standard-4 | $0.004 | per minute, rounded up | 268 | $0.0240 | 44.0 | 26.0 | 7.0 | 33.6 | 126 | 32.0 | 12.0 | 9.6 | 11.2 | 8.2 |
+| boat | boat | $0.0035 | per second | 270 | $0.0159* | 40.6 | 23.9 | 6.0 | 27.4 | 142 | 29.2 | 8.0 | 6.5 | 2.8 | 11.0 |
+| Buildkite | buildkite-linux-amd64-4x16 | $0.016 | per second | 275 | $0.0736* | 35.5 | 25.1 | 5.7 | 26.9 | 150 | 29.9 | 9.0 | 7.8 | 5.5 | 9.2 |
+| Celesto | celesto-large | $0.00133333 | per second | 347 | $0.0078 | 65.2 | 30.1 | 7.6 | 37.9 | 174 | 41.4 | 8.0 | 2.9 | 4.6 | 5.8 |
+| Beam | beam-4vcpu-ubuntu-2404 | $0.006 | per second | 350 | $0.0352 | 32.6 | 18.2 | 4.8 | 30.7 | 119 | 134 | 7.0 | 6.9 | 15.3 | 4.9 |
+| Archil | archil-ubuntu-24.04-4cpu | $0.009 | per minute, rounded up | 365 | $0.0720* | 36.5 | 23.0 | 5.8 | 26.2 | 133 | 140 | 8.0 | 7.4 | 18.0 | 6.2 |
+| Monk CI | monkci-ubuntu-24.04-4 | $0.008 | per minute, rounded up | 439 | $0.0720* | 47.5 | 32.0 | 8.3 | 40.7 | 154 | 161 | 46.0 | 11.3 | 9.8 | 22.7 |
+| Instabox | instabox-medium | $0.000567 | per second | 444 | $0.0042* | 44.1 | 31.7 | 6.3 | 29.3 | 162 | 163 | 12.0 | 7.3 | 80.5 | 6.7 |
+| Run Cloud | runcloud-standard-4 | $0.00138888 | per second | 470 | $0.0109 | 46.7 | 27.7 | 7.2 | 30.3 | 159 | 200 | 13.0 | 4.6 | 56.0 | 22.8 |
+| Heaven | heaven-4vcpu-ubuntu-2404 | $0.001333 | per second, 1 min minimum | 519 | $0.0116 | 49.9 | 30.3 | 8.0 | 34.9 | 188 | 208 | 3.0 | 5.3 | 10.6 | 5.3 |
+| Latchkey | latchkey-medium | $0.005 | per minute, rounded up | 533 | $0.0550* | 74.6 | 48.6 | 13.5 | 92.3 | 240 | 62.9 | 49.0 | 45.8 | 6.7 | 4.8 |
+| Runloft | runloft-ubuntu-24.04-4cpu | $0.006 | per second | 543 | $0.0545 | 69.4 | 50.2 | 10.8 | 47.3 | 285 | 80.8 | 532 | 12.2 | 11.6 | 14.0 |
+| RunJob | puzl-ubuntu-24.04 | – | per second | 554 | – | 48.2 | 26.4 | 5.4 | 27.1 | 302 | 120 | 12.0 | 24.7 | 30.8 | 8.0 |
+| GitHub | ubuntu-24.04 | $0.012 | per minute, rounded up | 602 | $0.1440* | 62.2 | 39.0 | 11.7 | 50.8 | 221 | 189 | 3.0 | 12.2 | 10.8 | 6.0 |
+| Homemade | homemade-small | $0.00054 | per second | 680 | $0.0061* | 86.9 | 65.5 | 15.7 | 51.5 | 355 | 97.3 | 9.0 | 22.2 | 27.1 | 20.9 |
+| Bitrise | bitrise-runner-linux-x64 | $0.0125 | per minute, rounded up | – | – | 46.5 | 26.1 | 7.7 | 41.5 | 148 | – | 25.0 | 10.3 | 5.0 | 7.9 |
+| CircleCI | circleci-linux-x86-large | $0.012 | per second | – | – | 73.7 | 47.0 | 14.3 | 62.6 | – | – | 0.8 | 14.6 | 3.4 | 3.8 |
+| StarSling | starsling-ubuntu-24.04 | $0.008 | per second | – | – | 30.4 | 19.4 | 4.7 | 21.7 | 140 | – | 7.0 | 7.2 | 12.8 | 4.0 |
+| WarpBuild (xfast) | warp-ubuntu-2404-x64-2x-xfast | $0.006 | per minute, rounded up | – | – | 44.0 | 24.2 | 6.9 | 33.0 | 136 | – | 8.0 | 4.8 | 5.0 | 3.9 |
+| WarpBuild | warp-ubuntu-2404-x64-4x | $0.008 | per minute, rounded up | – | – | 45.4 | 27.6 | 7.3 | 35.9 | 143 | – | 8.0 | 5.8 | 5.3 | 4.2 |
 
 \* Compute cost only. Archil: Needs the Developer plan, with a $10 monthly minimum that usage counts toward. Uploads such as cache saves cost $0.07 per GB. Bitrise: Needs a Build Hub plan: Basic is $15 a month and its compute budget is drawn down at this rate. boat: Needs a plan from $20 a month, which comes back as CI and VM time. Buildkite: 4 vCPU hosted agents need the Pro plan, $30 per active user a month. CircleCI: Billed at 20 credits a minute; the price assumes $0.0006 a credit, the Performance plan's rate. Depot: Needs a plan: Developer is $20 a month with 2,000 minutes included. GitHub: Free on public repos. This is GitHub's 4-core larger runner rate, which needs a GitHub Team ($4 per user a month) or Enterprise Cloud plan. Homemade: Pro is $20 a month and includes $20 of running time. Hobby is free with lower limits. Instabox: Pro is $20 a month and includes $20 of usage. The free plan runs one instabox-medium machine at a time. Latchkey: Needs a plan: Developer is $5 a month with 2,000 free small-equivalent minutes (1,000 on this size), and one seat; more seats need Launch, $19 a month. Monk CI: Needs a plan: Pro is $20 a month with 5,000 2-vCPU minutes included. RunsOn: Runs in your own AWS account: AWS bills the EC2 spot instance and its disk per second, at spot prices that vary. The RunsOn license is a flat yearly fee ($350 a year on Starter, free for non-commercial use), not per minute.
 
@@ -47,15 +47,15 @@ The headline workload is the CI total: a CI job of a Redis build with make -j, P
 
 | Provider | Runner label | $ per minute | Billing | CI total (s) | $ for CI total | Zod tests (s) | PostHog type check (s) | PostHog lint (s) | Redis build (s) | Plausible Docker build (s) | Plausible Docker build, cached (s) | Queue (s) | Package install (s) | Cache restore 1 GB (s) | Cache save 1 GB (s) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Avrea | avrea-ubuntu-24.04-arm-4-vcpu | $0.024 | per second | 198 | $0.0796 | 23.4 | 16.2 | 3.8 | 19.3 | 112 | 23.4 | 13.0 | 4.4 | 2.3 | 2.7 |
-| Depot | depot-ubuntu-24.04-arm-4 | $0.012 | per second | 264 | $0.0530* | 38.1 | 21.3 | 5.5 | 29.9 | 161 | 6.4 | 4.0 | 5.1 | 2.3 | 2.3 |
-| RunsOn | runs-on/fleet=ubuntu-arm64/env=bench | $0.0019 | per second, 1 min minimum | 273 | $0.0097* | 39.1 | 21.9 | 5.6 | 33.9 | 146 | 26.6 | 16.0 | 7.0 | 1.7 | 2.1 |
-| FlameWill | flamewill-4vcpu-16gb-ubuntu-2404 | $0.0022 | per minute, rounded up | 373 | $0.0176 | 55.0 | 35.4 | 7.8 | 42.2 | 185 | 35.9 | 40.0 | 54.2 | 7.6 | 6.6 |
-| Groundbox | groundbox-4vcpu-arm | $0.006 | per second | 463 | $0.0464 | 51.2 | 30.6 | 7.5 | 38.5 | 164 | 171 | 27.0 | 20.2 | 9.1 | 4.4 |
-| GitHub | ubuntu-24.04-arm | $0.008 | per minute, rounded up | 526 | $0.0800* | 42.2 | 26.5 | 6.1 | 39.5 | 199 | 213 | 9.0 | 22.1 | 7.8 | 6.2 |
-| Blacksmith | blacksmith-4vcpu-ubuntu-2404-arm | $0.005 | per minute, rounded up | 583 | $0.0550 | 95.7 | 59.9 | 11.6 | 53.2 | 308 | 51.9 | 13.0 | 13.1 | 4.9 | 4.3 |
-| Ubicloud | ubicloud-standard-4-arm | $0.0025 | per minute, rounded up | 696 | $0.0338 | 99.4 | 68.2 | 13.7 | 66.1 | 352 | 69.1 | 68.0 | 23.9 | 14.1 | 10.2 |
-| WarpBuild | warp-ubuntu-2404-arm64-4x | $0.006 | per minute, rounded up | – | – | 51.6 | 30.2 | 7.4 | 46.1 | 166 | – | 22.0 | 28.9 | 5.5 | 3.9 |
+| Groundbox | groundbox-4vcpu-arm | $0.006 | per second | 190 | $0.0192 | 23.5 | 15.2 | 3.8 | 20.0 | 191 | 24.1 | 320 | 19.1 | 1.8 | 2.5 |
+| Avrea | avrea-ubuntu-24.04-arm-4-vcpu | $0.024 | per second | 197 | $0.0796 | 24.7 | 15.8 | 4.7 | 19.2 | 110 | 23.2 | 13.0 | 4.5 | 2.5 | 2.8 |
+| RunsOn | runs-on/fleet=ubuntu-arm64/env=bench | $0.0019 | per second, 1 min minimum | 258 | $0.0092* | 38.3 | 20.7 | 5.5 | 33.3 | 135 | 26.1 | 16.0 | 7.0 | 1.6 | 2.2 |
+| Depot | depot-ubuntu-24.04-arm-4 | $0.012 | per second | 280 | $0.0564* | 47.4 | 25.7 | 7.0 | 37.8 | 157 | 7.0 | 3.0 | 4.4 | 2.4 | 2.6 |
+| FlameWill | flamewill-4vcpu-16gb-ubuntu-2404 | $0.0022 | per minute, rounded up | 424 | $0.0176 | 66.8 | 38.6 | 9.7 | 51.0 | 222 | 34.9 | 46.0 | 122 | 6.2 | 7.9 |
+| GitHub | ubuntu-24.04-arm | $0.008 | per minute, rounded up | 496 | $0.0800* | 64.5 | 39.2 | 9.2 | 45.2 | 147 | 194 | 6.0 | 18.3 | 6.9 | 5.4 |
+| Blacksmith | blacksmith-4vcpu-ubuntu-2404-arm | $0.005 | per minute, rounded up | 564 | $0.0500 | 92.4 | 65.6 | 11.2 | 52.4 | 288 | 51.5 | 11.0 | 12.3 | 5.0 | 4.4 |
+| Ubicloud | ubicloud-standard-4-arm | $0.0025 | per minute, rounded up | 764 | $0.0375 | 131 | 82.3 | 19.4 | 83.7 | 370 | 72.7 | 21.0 | 30.9 | 14.5 | 9.8 |
+| WarpBuild | warp-ubuntu-2404-arm64-4x | $0.006 | per minute, rounded up | – | – | 38.9 | 22.8 | 5.6 | 36.4 | 133 | – | 34.0 | 26.2 | 4.6 | 4.3 |
 
 \* Compute cost only. Depot: Needs a plan: Developer is $20 a month with 2,000 minutes included. GitHub: Free on public repos. This is GitHub's 4-core larger runner rate, which needs a GitHub Team ($4 per user a month) or Enterprise Cloud plan. RunsOn: Runs in your own AWS account: AWS bills the EC2 spot instance and its disk per second, at spot prices that vary. The RunsOn license is a flat yearly fee ($350 a year on Starter, free for non-commercial use), not per minute.
 
@@ -63,16 +63,16 @@ The headline workload is the CI total: a CI job of a Redis build with make -j, P
 
 | Provider | Runner label | $ per minute | Billing | CI total (s) | $ for CI total | Zod tests (s) | PostHog type check (s) | PostHog lint (s) | Redis build (s) | Plausible Docker build (s) | Plausible Docker build, cached (s) | Queue (s) | Package install (s) | Cache restore 1 GB (s) | Cache save 1 GB (s) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Groundbox | groundbox-macos | $0.05 | per second | 28.3 | $0.0242 | 13.6 | – | 2.3 | 12.5 | – | – | 27.0 | 5.6 | – | 1.1 |
-| Bitrise | bitrise-runner-macos-26 | $0.03 | per minute, rounded up | 31.2 | $0.0300* | 15.5 | – | 2.6 | 13.0 | – | – | 47.0 | 18.4 | 6.5 | 8.0 |
-| Tuist | tuist-macos | $0.05 | per second | 32.8 | $0.0275 | 16.8 | – | 2.7 | 13.3 | – | – | 8.0 | 4.6 | 1.7 | 1.6 |
-| Avrea | avrea-macos-26-8-vcpu | $0.08 | per second | 32.9 | $0.0440 | 16.6 | – | 2.8 | 13.5 | – | – | 21.0 | 4.2 | 2.9 | 2.9 |
-| Instabox | instabox-macos | $0.04 | per minute, rounded up | 33.2 | $0.0400* | 16.4 | – | 3.9 | 13.2 | – | – | 13.0 | 4.2 | 21.1 | 11.7 |
-| Luxor | luxor-macos-26-small | $0.08 | per second | 36.4 | $0.0493 | 19.2 | – | 2.8 | 14.3 | – | – | 21.0 | 4.3 | 2.9 | 3.0 |
-| WarpBuild | warp-macos-26-arm64-6x | $0.08 | per minute, rounded up | 39.7 | $0.0800 | 21.8 | – | 3.3 | 13.5 | – | – | 6.0 | 4.6 | 23.3 | 4.3 |
-| Depot | depot-macos-26 | $0.08 | per second | 40.6 | $0.0547* | 20.7 | – | 3.7 | 16.3 | – | – | 242 | 17.1 | 4.0 | 4.6 |
-| Blacksmith | blacksmith-6vcpu-macos-26 | $0.08 | per minute, rounded up | 43.8 | $0.0800 | 21.6 | – | 4.0 | 17.8 | – | – | 31.0 | 3.3 | 4.3 | 2.9 |
-| GitHub | macos-26 | $0.062 | per minute, rounded up | 164 | $0.1860 | 100 | – | 19.4 | 44.2 | – | – | 324 | 12.2 | 12.1 | 12.2 |
+| Groundbox | groundbox-macos | $0.05 | per second | 28.5 | $0.0242 | 13.8 | – | 2.3 | 12.4 | – | – | 27.0 | 6.6 | 3.0 | 4.3 |
+| Tuist | tuist-macos | $0.05 | per second | 32.0 | $0.0275 | 15.9 | – | 2.7 | 13.1 | – | – | 7.0 | 4.3 | 2.0 | 2.0 |
+| Avrea | avrea-macos-26-8-vcpu | $0.08 | per second | 34.3 | $0.0467 | 17.5 | – | 3.0 | 13.8 | – | – | 23.0 | 4.5 | 2.8 | 3.0 |
+| WarpBuild | warp-macos-26-arm64-6x | $0.08 | per minute, rounded up | 35.2 | $0.0800 | 18.5 | – | 3.2 | 13.6 | – | – | 6.0 | 4.4 | 28.7 | 5.0 |
+| Luxor | luxor-macos-26-small | $0.08 | per second | 36.3 | $0.0493 | 19.2 | – | 3.0 | 14.1 | – | – | 20.0 | 4.1 | 3.0 | 3.1 |
+| Blacksmith | blacksmith-6vcpu-macos-26 | $0.08 | per minute, rounded up | 39.0 | $0.0800 | 20.8 | – | 3.1 | 15.0 | – | – | 27.0 | 2.6 | 3.9 | 2.7 |
+| Bitrise | bitrise-runner-macos-26 | $0.03 | per minute, rounded up | 40.6 | $0.0300* | 21.7 | – | 2.9 | 15.2 | – | – | 33.0 | 22.1 | 5.9 | 8.5 |
+| Instabox | instabox-macos | $0.04 | per minute, rounded up | 43.7 | $0.0400* | 21.1 | – | 6.3 | 16.3 | – | – | 11.0 | 4.2 | 41.3 | 19.9 |
+| Depot | depot-macos-26 | $0.08 | per second | 47.3 | $0.0640* | 26.3 | – | 4.3 | 16.3 | – | – | 26.0 | 17.1 | 3.7 | 4.4 |
+| GitHub | macos-26 | $0.062 | per minute, rounded up | 166 | $0.1860 | 91.6 | – | 26.9 | 45.0 | – | – | 6.0 | 11.6 | 15.4 | 17.7 |
 
 \* Compute cost only. Bitrise: Needs a Build Hub plan: Basic is $15 a month and its compute budget is drawn down at this rate. Depot: Needs a plan: Developer is $20 a month with 2,000 minutes included. Instabox: macOS jobs need a paid plan; Pro is $20 a month and includes $20 of usage.
 
@@ -80,11 +80,11 @@ The headline workload is the CI total: a CI job of a Redis build with make -j, P
 
 ### Which GitHub Actions runner is the fastest?
 
-On Linux x64, Namespace had the fastest CI total, 199 s, ahead of Avrea (16 GB) (213 s) and Avrea (8 GB) (214 s). On Linux arm64, Avrea had the fastest CI total, 198 s, ahead of Depot (264 s) and RunsOn (273 s). On macOS, Groundbox had the fastest CI total, 28 s, ahead of Bitrise (31 s) and Tuist (33 s). The CI total is a CI job (a Redis build with make -j, PostHog's lint and ty type check, and Zod's test suite run back to back) plus a cold and a cached Plausible Docker build; Macs skip the type check, which needs more memory than the smallest Macs have, and Docker. Times are the median of three runs.
+On Linux x64, Avrea (16 GB) had the fastest CI total, 205 s, ahead of Avrea (8 GB) (206 s) and RunsOn (213 s). On Linux arm64, Groundbox had the fastest CI total, 190 s, ahead of Avrea (197 s) and RunsOn (258 s). On macOS, Groundbox had the fastest CI total, 28 s, ahead of Tuist (32 s) and Avrea (34 s). The CI total is a CI job (a Redis build with make -j, PostHog's lint and ty type check, and Zod's test suite run back to back) plus a cold and a cached Plausible Docker build; Macs skip the type check, which needs more memory than the smallest Macs have, and Docker. Times are the median of three runs.
 
 ### Which GitHub Actions runner is the cheapest?
 
-On Linux x64, Celesto was the cheapest pay-as-you-go runner at $0.0106 for the CI total, against $0.1320 for GitHub. Instabox's compute cost was lower, at $0.0043, but extra costs apply: Pro is $20 a month and includes $20 of usage. The free plan runs one instabox-medium machine at a time. On Linux arm64, FlameWill was the cheapest pay-as-you-go runner at $0.0176 for the CI total, against $0.0800 for GitHub. RunsOn's compute cost was lower, at $0.0097, but extra costs apply: Runs in your own AWS account: AWS bills the EC2 spot instance and its disk per second, at spot prices that vary. The RunsOn license is a flat yearly fee ($350 a year on Starter, free for non-commercial use), not per minute. On macOS, Groundbox was the cheapest pay-as-you-go runner at $0.0242 for the CI total, against $0.1860 for GitHub. Costs use each provider's list price and how it rounds a job's duration; providers that need a plan or charge other fees are listed but not ranked cheapest.
+On Linux x64, Celesto was the cheapest pay-as-you-go runner at $0.0078 for the CI total, against $0.1440 for GitHub. Instabox's compute cost was lower, at $0.0042, but extra costs apply: Pro is $20 a month and includes $20 of usage. The free plan runs one instabox-medium machine at a time. On Linux arm64, FlameWill was the cheapest pay-as-you-go runner at $0.0176 for the CI total, against $0.0800 for GitHub. RunsOn's compute cost was lower, at $0.0092, but extra costs apply: Runs in your own AWS account: AWS bills the EC2 spot instance and its disk per second, at spot prices that vary. The RunsOn license is a flat yearly fee ($350 a year on Starter, free for non-commercial use), not per minute. On macOS, Groundbox was the cheapest pay-as-you-go runner at $0.0242 for the CI total, against $0.1860 for GitHub. Costs use each provider's list price and how it rounds a job's duration; providers that need a plan or charge other fees are listed but not ranked cheapest.
 
 ### Which runner providers are compared?
 
@@ -100,27 +100,27 @@ Archil, Bitrise, Blacksmith, FlameWill, GitHub, Instabox, Latchkey, Monk CI, Nam
 
 ### Which runners are faster than GitHub's own runners?
 
-On Linux x64, GitHub's ubuntu-24.04 took 553 s. Faster: Namespace 2.8×, Avrea (16 GB) 2.6×, Avrea (8 GB) 2.6×, Luxor 2.6×, RunsOn 2.4×, Tuist 2.4×, Depot 2.2×, Jog (Max) 2.2×, boat 2.1×, Checklane 2.0×, Ubicloud 1.9×, Blacksmith 1.7×, Beam 1.7×, WarpBuild (xfast) 1.3×, Instabox 1.2×, Celesto 1.2×, RunJob 1.1× and Run Cloud 1.1×. About the same: Heaven and Runloft. Slower: Homemade and Latchkey. On Linux arm64, GitHub's ubuntu-24.04-arm took 526 s. Faster: Avrea 2.7×, Depot 2.0×, RunsOn 1.9×, FlameWill 1.4× and Groundbox 1.1×. Slower: Blacksmith and Ubicloud. On macOS, GitHub's macos-26 took 164 s. Faster: Groundbox 5.8×, Bitrise 5.3×, Tuist 5.0×, Avrea 5.0×, Instabox 4.9×, Luxor 4.5×, WarpBuild 4.1×, Depot 4.0× and Blacksmith 3.7×. Each figure is how many times faster the runner ran the CI total than GitHub's runner on the same platform.
+On Linux x64, GitHub's ubuntu-24.04 took 602 s. Faster: Avrea (16 GB) 2.9×, Avrea (8 GB) 2.9×, RunsOn 2.8×, Luxor 2.7×, Depot 2.7×, Namespace 2.7×, Jog (Max) 2.4×, Tuist 2.4×, Blacksmith 2.4×, Checklane 2.4×, Groundbox 2.3×, Jog 2.3×, Ubicloud 2.2×, boat 2.2×, Buildkite 2.2×, Celesto 1.7×, Beam 1.7×, Archil 1.7×, Monk CI 1.4×, Instabox 1.4×, Run Cloud 1.3×, Heaven 1.2×, Latchkey 1.1×, Runloft 1.1× and RunJob 1.1×. Slower: Homemade. On Linux arm64, GitHub's ubuntu-24.04-arm took 496 s. Faster: Groundbox 2.6×, Avrea 2.5×, RunsOn 1.9×, Depot 1.8× and FlameWill 1.2×. Slower: Blacksmith and Ubicloud. On macOS, GitHub's macos-26 took 166 s. Faster: Groundbox 5.8×, Tuist 5.2×, Avrea 4.8×, WarpBuild 4.7×, Luxor 4.6×, Blacksmith 4.3×, Bitrise 4.1×, Instabox 3.8× and Depot 3.5×. Each figure is how many times faster the runner ran the CI total than GitHub's runner on the same platform.
 
 ### Is GitHub's arm64 runner faster than its x64 runner?
 
-Yes: ubuntu-24.04-arm ran the CI total in 526 s against 553 s on ubuntu-24.04, 1.1× as fast. Zod's tests: 42.2 s on arm64, 56.7 s on x64. PostHog's lint: 6.1 s on arm64, 10.4 s on x64. The Redis build: 39.5 s on arm64, 59.7 s on x64. Both are GitHub's standard 4 vCPU Linux runners on Ubuntu 24.04.
+Yes: ubuntu-24.04-arm ran the CI total in 496 s against 602 s on ubuntu-24.04, 1.2× as fast. Zod's tests: 64.5 s on arm64, 62.2 s on x64. PostHog's lint: 9.2 s on arm64, 11.7 s on x64. The Redis build: 45.2 s on arm64, 50.8 s on x64. Both are GitHub's standard 4 vCPU Linux runners on Ubuntu 24.04.
 
 ### What is the fastest and cheapest macOS runner for GitHub Actions?
 
-Groundbox was both the fastest Mac, running the CI total in 28 s, and the cheapest pay-as-you-go one, at $0.0242 for the CI total. GitHub's macos-26 took 164 s and $0.1860. Each Mac is the provider's smallest Apple Silicon size on macOS 26.
+Groundbox was both the fastest Mac, running the CI total in 28 s, and the cheapest pay-as-you-go one, at $0.0242 for the CI total. GitHub's macos-26 took 166 s and $0.1860. Each Mac is the provider's smallest Apple Silicon size on macOS 26.
 
 ### Which GitHub Actions runner builds Docker images fastest?
 
-The Docker test builds Plausible Analytics' production image, an Elixir release with npm-built assets, from scratch with buildx, then rebuilds it after a source change on a fresh runner, using each provider's own Docker layer cache where it has one. On Linux x64, Namespace built it fastest, in 105 s, ahead of Luxor (112 s) and Avrea (8 GB) (112 s), and Depot rebuilt it fastest from cache, in 13 s. On Linux arm64, Avrea built it fastest, in 112 s, ahead of RunsOn (146 s) and Depot (161 s), and Depot rebuilt it fastest from cache, in 6 s.
+The Docker test builds Plausible Analytics' production image, an Elixir release with npm-built assets, from scratch with buildx, then rebuilds it after a source change on a fresh runner, using each provider's own Docker layer cache where it has one. On Linux x64, RunsOn built it fastest, in 107 s, ahead of Avrea (8 GB) (107 s) and Avrea (16 GB) (107 s), and Depot rebuilt it fastest from cache, in 6 s. On Linux arm64, Avrea built it fastest, in 110 s, ahead of WarpBuild (133 s) and RunsOn (135 s), and Depot rebuilt it fastest from cache, in 7 s.
 
 ### Which GitHub Actions runner starts jobs fastest?
 
-On Linux x64, CircleCI (1 s), Depot (3 s) and GitHub (4 s) started jobs soonest. On Linux arm64, Depot (4 s), GitHub (9 s) and Avrea (13 s) started jobs soonest. On macOS, WarpBuild (6 s), Tuist (8 s) and Instabox (13 s) started jobs soonest. Queue time is from the job being created to a runner picking it up, from the GitHub API.
+On Linux x64, CircleCI (1 s), Depot (2 s) and GitHub (3 s) started jobs soonest. On Linux arm64, Depot (3 s), GitHub (6 s) and Blacksmith (11 s) started jobs soonest. On macOS, GitHub (6 s), WarpBuild (6 s) and Tuist (7 s) started jobs soonest. Queue time is from the job being created to a runner picking it up, from the GitHub API.
 
 ### How often are the results updated?
 
-The benchmark runs daily on GitHub Actions and the code is open source. These results were updated on 14 December 2026, covering 34 providers.
+The benchmark runs daily on GitHub Actions and the code is open source. These results were updated on 16 December 2026, covering 34 providers.
 
 ## Links
 

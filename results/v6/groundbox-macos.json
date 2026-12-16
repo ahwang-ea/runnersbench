@@ -20,12 +20,12 @@
     },
     "github": {
       "repository": "lockyer-labs/runnersbench",
-      "run_id": "49418666204",
+      "run_id": "49693493545",
       "run_attempt": "1",
       "sha": "05af19d4eb45aab99dc9f96590a3d99394cef942"
     },
-    "started_at": "2026-12-14T23:24:01.811053+00:00",
-    "finished_at": "2026-12-14T23:27:16.322789+00:00",
+    "started_at": "2026-12-16T01:32:32.814767+00:00",
+    "finished_at": "2026-12-16T01:36:11.628483+00:00",
     "system": {
       "cpu": {
         "model": "Apple M6 (Virtual)",
@@ -49,7 +49,432 @@
       "disk": {
         "workdir": "/Users/admin/actions-runner/_work/_temp",
         "total_bytes": 139475673088,
-        "free_bytes": 43256238080,
+        "free_bytes": 42276876288,
+        "mount": null,
+        "devices": null
+      },
+      "os": {
+        "pretty_name": "macOS 26.6.2",
+        "kernel": "25.6.0",
+        "image_os": "macos26",
+        "image_version": "20261212.0606"
+      },
+      "virtualization": "apple",
+      "virtualization_layers": {
+        "vm": "apple",
+        "container": null
+      },
+      "dmi": {
+        "product_name": "VirtualMac2,1"
+      },
+      "network": {
+        "ip": "40.160.156.124",
+        "city": "Hillsboro",
+        "region": "Oregon",
+        "country": "US",
+        "loc": "45.5229,-122.9898",
+        "org": "AS16276 OVH SAS"
+      },
+      "runner": {
+        "name": "gbx-macos-iblt5czzwd",
+        "environment": "self-hosted"
+      },
+      "tools": {
+        "docker": null,
+        "gcc": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+        "python": "3.12.16"
+      },
+      "wall_seconds": 0.9756180000000043
+    },
+    "benchmarks": {
+      "apt_install": {
+        "manager": "brew",
+        "seconds": 6.564248374999998,
+        "wall_seconds": 6.564251415999998
+      },
+      "cpu_single": {
+        "skipped": "sysbench's CPU test doesn't do real work on macOS"
+      },
+      "cpu_multi": {
+        "skipped": "sysbench's CPU test doesn't do real work on macOS"
+      },
+      "memory": {
+        "threads": 12,
+        "buffer": "256M",
+        "mib_per_second": 98977.82,
+        "wall_seconds": 10.857637500000003
+      },
+      "disk": {
+        "seq_write": {
+          "mb_per_second": 11999.173704,
+          "iops": 11442.237184,
+          "p99_latency_us": 10289.152,
+          "direct": true
+        },
+        "seq_read": {
+          "mb_per_second": 14177.130574,
+          "iops": 13519.365376,
+          "p99_latency_us": 1499.136,
+          "direct": true
+        },
+        "rand_read": {
+          "mb_per_second": 462.52198,
+          "iops": 112919.405373,
+          "p99_latency_us": 244.736,
+          "direct": true
+        },
+        "rand_write": {
+          "mb_per_second": 260.449461,
+          "iops": 63585.294314,
+          "p99_latency_us": 593.92,
+          "direct": true
+        },
+        "wall_seconds": 73.65805583299999
+      },
+      "fsync": {
+        "skipped": "fsync doesn't flush to disk on macOS"
+      },
+      "download": {
+        "mb_per_second": 27.08964421329547,
+        "bytes": 271633820,
+        "seconds": 10.027219916999996,
+        "streams": 4,
+        "requests": 7,
+        "errors": [],
+        "cache_status": {
+          "HIT, HIT": 7
+        },
+        "warmup": {
+          "mb_per_second": 14.1208244943443,
+          "bytes": 141679288,
+          "requests": 4,
+          "cache_status": {
+            "HIT, HIT": 4
+          }
+        },
+        "wall_seconds": 20.060968041999985
+      },
+      "compile_redis": {
+        "version": "8.10.3",
+        "jobs": 12,
+        "seconds": 12.397018874999986,
+        "github_download": {
+          "mb_per_second": 2.6177,
+          "bytes": 4780701,
+          "seconds": 1.826298,
+          "connect_seconds": 0.140083,
+          "ttfb_seconds": 0.388526
+        },
+        "cpu_accounting": {
+          "wall_seconds": 12.397021999999993
+        },
+        "wall_seconds": 14.423582875000022
+      },
+      "posthog_lint": {
+        "seconds": 2.2825895000000003,
+        "ruff_check_seconds": 0.8320079580000197,
+        "ruff_format_seconds": 0.6865879579999898,
+        "oxlint_seconds": 0.7639935839999907,
+        "setup_seconds": 41.556226959000014,
+        "commit": "d6c597dcce1ddda132844d43f99c90a604fef6df",
+        "ruff": "0.15.22",
+        "oxlint": "1.78.0",
+        "wall_seconds": 45.528408625
+      },
+      "posthog_typecheck": {
+        "skipped": "ty needs more memory than the smallest Macs have"
+      },
+      "zod_test": {
+        "seconds": 13.785791709000023,
+        "tests": 8323,
+        "setup_seconds": 31.171211833,
+        "commit": "b500a2ee95134f81d74da7911d7378dd2853d042",
+        "nub": "0.8.3",
+        "node": "24.23.0",
+        "wall_seconds": 46.743138999999985
+      },
+      "cache": {
+        "size_mb": 1024,
+        "save_seconds": 4.203855037689209,
+        "restore_seconds": 2.9718122482299805
+      },
+      "docker": {
+        "skipped": "no Docker on macOS runners"
+      }
+    },
+    "only": null,
+    "cpu_accounting": {
+      "wall_seconds": 218.81366358299996
+    },
+    "timing": {
+      "queue_seconds": 26.0,
+      "job_seconds": 250.0
+    }
+  },
+  {
+    "schema_version": 1,
+    "benchmark_version": 6,
+    "spec": {
+      "provider": "groundbox",
+      "name": "Groundbox",
+      "label": "groundbox-macos",
+      "arch": "arm64",
+      "os": "macos",
+      "price_per_minute": 0.05,
+      "billing": {
+        "increment_seconds": 1
+      },
+      "enabled": true,
+      "notes": "M6, macOS 26. Groundbox's only macOS size.",
+      "pricing_source": "https://groundbox.dev/macos-ci",
+      "rep": 2,
+      "slug": "groundbox-macos"
+    },
+    "github": {
+      "repository": "lockyer-labs/runnersbench",
+      "run_id": "49693493545",
+      "run_attempt": "1",
+      "sha": "05af19d4eb45aab99dc9f96590a3d99394cef942"
+    },
+    "started_at": "2026-12-16T01:32:34.038563+00:00",
+    "finished_at": "2026-12-16T01:36:05.192338+00:00",
+    "system": {
+      "cpu": {
+        "model": "Apple M6 (Virtual)",
+        "vendor": "Apple",
+        "arch": "arm64",
+        "logical_cpus": 12,
+        "available_cpus": 12,
+        "threads_per_core": null,
+        "sockets": null,
+        "max_mhz": null,
+        "l3_cache": null,
+        "hypervisor": null,
+        "flags": null,
+        "cgroup_cpu_max": null,
+        "lscpu": {}
+      },
+      "memory": {
+        "total_bytes": 12884901888,
+        "cgroup_max": null
+      },
+      "disk": {
+        "workdir": "/Users/admin/actions-runner/_work/_temp",
+        "total_bytes": 139475673088,
+        "free_bytes": 42281996288,
+        "mount": null,
+        "devices": null
+      },
+      "os": {
+        "pretty_name": "macOS 26.6.2",
+        "kernel": "25.6.0",
+        "image_os": "macos26",
+        "image_version": "20261212.0606"
+      },
+      "virtualization": "apple",
+      "virtualization_layers": {
+        "vm": "apple",
+        "container": null
+      },
+      "dmi": {
+        "product_name": "VirtualMac2,1"
+      },
+      "network": {
+        "ip": "40.160.156.124",
+        "city": "Hillsboro",
+        "region": "Oregon",
+        "country": "US",
+        "loc": "45.5229,-122.9898",
+        "org": "AS16276 OVH SAS"
+      },
+      "runner": {
+        "name": "gbx-macos-kiipo0krgr",
+        "environment": "self-hosted"
+      },
+      "tools": {
+        "docker": null,
+        "gcc": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+        "python": "3.12.16"
+      },
+      "wall_seconds": 1.0259383329999991
+    },
+    "benchmarks": {
+      "apt_install": {
+        "manager": "brew",
+        "seconds": 5.605531542000001,
+        "wall_seconds": 5.605533958999999
+      },
+      "cpu_single": {
+        "skipped": "sysbench's CPU test doesn't do real work on macOS"
+      },
+      "cpu_multi": {
+        "skipped": "sysbench's CPU test doesn't do real work on macOS"
+      },
+      "memory": {
+        "threads": 12,
+        "buffer": "256M",
+        "mib_per_second": 98780.07,
+        "wall_seconds": 10.874565709000002
+      },
+      "disk": {
+        "seq_write": {
+          "mb_per_second": 6346.254265,
+          "iops": 6052.193041,
+          "p99_latency_us": 13041.664,
+          "direct": true
+        },
+        "seq_read": {
+          "mb_per_second": 13993.921608,
+          "iops": 13344.64369,
+          "p99_latency_us": 1531.904,
+          "direct": true
+        },
+        "rand_read": {
+          "mb_per_second": 461.42924,
+          "iops": 112653.023132,
+          "p99_latency_us": 246.784,
+          "direct": true
+        },
+        "rand_write": {
+          "mb_per_second": 259.917562,
+          "iops": 63455.369642,
+          "p99_latency_us": 610.304,
+          "direct": true
+        },
+        "wall_seconds": 71.35441800000001
+      },
+      "fsync": {
+        "skipped": "fsync doesn't flush to disk on macOS"
+      },
+      "download": {
+        "mb_per_second": 27.371403970482792,
+        "bytes": 275245285,
+        "seconds": 10.055943250000013,
+        "streams": 4,
+        "requests": 7,
+        "errors": [],
+        "cache_status": {
+          "HIT, HIT": 7
+        },
+        "warmup": {
+          "mb_per_second": 23.017944261295863,
+          "bytes": 231138632,
+          "requests": 7,
+          "cache_status": {
+            "HIT, MISS": 5,
+            "HIT, HIT": 2
+          }
+        },
+        "wall_seconds": 20.097938083000003
+      },
+      "compile_redis": {
+        "version": "8.10.3",
+        "jobs": 12,
+        "seconds": 12.195219291,
+        "github_download": {
+          "mb_per_second": 3.643665,
+          "bytes": 4780701,
+          "seconds": 1.312058,
+          "connect_seconds": 0.148049,
+          "ttfb_seconds": 0.376796
+        },
+        "cpu_accounting": {
+          "wall_seconds": 12.19522037500002
+        },
+        "wall_seconds": 13.759250374999993
+      },
+      "posthog_lint": {
+        "seconds": 2.2734406250000063,
+        "ruff_check_seconds": 0.8367264999999975,
+        "ruff_format_seconds": 0.6788865419999865,
+        "oxlint_seconds": 0.7578275830000223,
+        "setup_seconds": 44.961417041999994,
+        "commit": "d6c597dcce1ddda132844d43f99c90a604fef6df",
+        "ruff": "0.15.22",
+        "oxlint": "1.78.0",
+        "wall_seconds": 48.926392166
+      },
+      "posthog_typecheck": {
+        "skipped": "ty needs more memory than the smallest Macs have"
+      },
+      "zod_test": {
+        "seconds": 13.714083959000021,
+        "tests": 8323,
+        "setup_seconds": 24.083524374999996,
+        "commit": "b500a2ee95134f81d74da7911d7378dd2853d042",
+        "nub": "0.8.3",
+        "node": "24.23.0",
+        "wall_seconds": 39.504447957999986
+      },
+      "cache": {
+        "size_mb": 1024,
+        "save_seconds": 4.294461011886597,
+        "restore_seconds": 2.8006069660186768
+      },
+      "docker": {
+        "skipped": "no Docker on macOS runners"
+      }
+    },
+    "only": null,
+    "cpu_accounting": {
+      "wall_seconds": 211.150471667
+    },
+    "timing": {
+      "queue_seconds": 27.0,
+      "job_seconds": 242.0
+    }
+  },
+  {
+    "schema_version": 1,
+    "benchmark_version": 6,
+    "spec": {
+      "provider": "groundbox",
+      "name": "Groundbox",
+      "label": "groundbox-macos",
+      "arch": "arm64",
+      "os": "macos",
+      "price_per_minute": 0.05,
+      "billing": {
+        "increment_seconds": 1
+      },
+      "enabled": true,
+      "notes": "M6, macOS 26. Groundbox's only macOS size.",
+      "pricing_source": "https://groundbox.dev/macos-ci",
+      "rep": 3,
+      "slug": "groundbox-macos"
+    },
+    "github": {
+      "repository": "lockyer-labs/runnersbench",
+      "run_id": "49693493545",
+      "run_attempt": "1",
+      "sha": "05af19d4eb45aab99dc9f96590a3d99394cef942"
+    },
+    "started_at": "2026-12-16T01:32:53.086210+00:00",
+    "finished_at": "2026-12-16T01:36:50.665511+00:00",
+    "system": {
+      "cpu": {
+        "model": "Apple M6 (Virtual)",
+        "vendor": "Apple",
+        "arch": "arm64",
+        "logical_cpus": 12,
+        "available_cpus": 12,
+        "threads_per_core": null,
+        "sockets": null,
+        "max_mhz": null,
+        "l3_cache": null,
+        "hypervisor": null,
+        "flags": null,
+        "cgroup_cpu_max": null,
+        "lscpu": {}
+      },
+      "memory": {
+        "total_bytes": 12884901888,
+        "cgroup_max": null
+      },
+      "disk": {
+        "workdir": "/Users/admin/actions-runner/_work/_temp",
+        "total_bytes": 139475673088,
+        "free_bytes": 42180026368,
         "mount": null,
         "devices": null
       },
@@ -76,7 +501,7 @@
         "org": "AS16276 OVH SAS"
       },
       "runner": {
-        "name": "gbx-macos-jbsgxhotrn",
+        "name": "gbx-macos-hqusnwnsdw",
         "environment": "self-hosted"
       },
       "tools": {
@@ -84,13 +509,13 @@
         "gcc": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
         "python": "3.12.16"
       },
-      "wall_seconds": 0.9596792499999935
+      "wall_seconds": 1.016626207999991
     },
     "benchmarks": {
       "apt_install": {
         "manager": "brew",
-        "seconds": 5.603966458999992,
-        "wall_seconds": 5.603969625000005
+        "seconds": 8.649395792000007,
+        "wall_seconds": 8.649403167000003
       },
       "cpu_single": {
         "skipped": "sysbench's CPU test doesn't do real work on macOS"
@@ -101,102 +526,103 @@
       "memory": {
         "threads": 12,
         "buffer": "256M",
-        "mib_per_second": 107569.96,
-        "wall_seconds": 10.035458332999994
+        "mib_per_second": 98552.66,
+        "wall_seconds": 11.177541292
       },
       "disk": {
         "seq_write": {
-          "mb_per_second": 13949.884352,
-          "iops": 13302.64649,
-          "p99_latency_us": 2342.912,
+          "mb_per_second": 7484.795742,
+          "iops": 7137.057529,
+          "p99_latency_us": 8716.288,
           "direct": true
         },
         "seq_read": {
-          "mb_per_second": 14228.786974,
-          "iops": 13568.628758,
-          "p99_latency_us": 1449.984,
+          "mb_per_second": 7837.663656,
+          "iops": 7473.578996,
+          "p99_latency_us": 5079.04,
           "direct": true
         },
         "rand_read": {
-          "mb_per_second": 449.491561,
-          "iops": 109738.15079,
-          "p99_latency_us": 268.288,
+          "mb_per_second": 192.858355,
+          "iops": 47083.627405,
+          "p99_latency_us": 1679.36,
           "direct": true
         },
         "rand_write": {
-          "mb_per_second": 254.096988,
-          "iops": 62034.397707,
-          "p99_latency_us": 610.304,
+          "mb_per_second": 88.433571,
+          "iops": 21589.227385,
+          "p99_latency_us": 10813.44,
           "direct": true
         },
-        "wall_seconds": 73.300187375
+        "wall_seconds": 73.74484987500001
       },
       "fsync": {
         "skipped": "fsync doesn't flush to disk on macOS"
       },
       "download": {
-        "mb_per_second": 40.831992528526165,
-        "bytes": 409119562,
-        "seconds": 10.019583583000014,
+        "mb_per_second": 12.088191791421702,
+        "bytes": 121142083,
+        "seconds": 10.021522250000004,
         "streams": 4,
-        "requests": 10,
+        "requests": 4,
         "errors": [],
         "cache_status": {
-          "HIT, HIT": 10
+          "HIT, HIT": 4
         },
         "warmup": {
-          "mb_per_second": 47.19879248627846,
-          "bytes": 485071617,
-          "requests": 13,
+          "mb_per_second": 36.57544356222755,
+          "bytes": 376444880,
+          "requests": 11,
           "cache_status": {
-            "HIT, HIT": 13
+            "HIT, HIT": 7,
+            "HIT, MISS": 4
           }
         },
-        "wall_seconds": 20.297030250000006
+        "wall_seconds": 20.314124625000005
       },
       "compile_redis": {
         "version": "8.10.3",
         "jobs": 12,
-        "seconds": 12.249501584,
+        "seconds": 24.448012250000005,
         "github_download": {
-          "mb_per_second": 2.77534,
+          "mb_per_second": 5.846464,
           "bytes": 4780701,
-          "seconds": 1.722564,
-          "connect_seconds": 0.140437,
-          "ttfb_seconds": 0.375807
+          "seconds": 0.817708,
+          "connect_seconds": 0.150873,
+          "ttfb_seconds": 0.384377
         },
         "cpu_accounting": {
-          "wall_seconds": 12.249500708
+          "wall_seconds": 24.448034416000013
         },
-        "wall_seconds": 14.16510816600001
+        "wall_seconds": 25.56098695899999
       },
       "posthog_lint": {
-        "seconds": 2.279774666999998,
-        "ruff_check_seconds": 0.825773292000008,
-        "ruff_format_seconds": 0.6876169999999888,
-        "oxlint_seconds": 0.7663843750000012,
-        "setup_seconds": 22.571104958000006,
+        "seconds": 5.78536941699997,
+        "ruff_check_seconds": 1.5227275420000126,
+        "ruff_format_seconds": 2.1073732079999843,
+        "oxlint_seconds": 2.155268666999973,
+        "setup_seconds": 34.89762216700001,
         "commit": "d6c597dcce1ddda132844d43f99c90a604fef6df",
         "ruff": "0.15.22",
         "oxlint": "1.78.0",
-        "wall_seconds": 26.462340916000016
+        "wall_seconds": 43.363018708
       },
       "posthog_typecheck": {
         "skipped": "ty needs more memory than the smallest Macs have"
       },
       "zod_test": {
-        "seconds": 13.596036499999968,
+        "seconds": 19.10174683400004,
         "tests": 8323,
-        "setup_seconds": 28.416520458999997,
+        "setup_seconds": 32.18621970800001,
         "commit": "b500a2ee95134f81d74da7911d7378dd2853d042",
         "nub": "0.8.3",
         "node": "24.23.0",
-        "wall_seconds": 43.68831766700001
+        "wall_seconds": 53.74803608300002
       },
       "cache": {
         "size_mb": 1024,
-        "save_seconds": 1.1018428802490234,
-        "error": "cache-hit='', restored 0 bytes"
+        "save_seconds": 6.010204315185547,
+        "restore_seconds": 3.1959388256073
       },
       "docker": {
         "skipped": "no Docker on macOS runners"
@@ -204,436 +630,11 @@
     },
     "only": null,
     "cpu_accounting": {
-      "wall_seconds": 194.51330362500002
+      "wall_seconds": 237.577359875
     },
     "timing": {
-      "queue_seconds": 27.0,
-      "job_seconds": 244.0
-    }
-  },
-  {
-    "schema_version": 1,
-    "benchmark_version": 6,
-    "spec": {
-      "provider": "groundbox",
-      "name": "Groundbox",
-      "label": "groundbox-macos",
-      "arch": "arm64",
-      "os": "macos",
-      "price_per_minute": 0.05,
-      "billing": {
-        "increment_seconds": 1
-      },
-      "enabled": true,
-      "notes": "M6, macOS 26. Groundbox's only macOS size.",
-      "pricing_source": "https://groundbox.dev/macos-ci",
-      "rep": 2,
-      "slug": "groundbox-macos"
-    },
-    "github": {
-      "repository": "lockyer-labs/runnersbench",
-      "run_id": "49418666204",
-      "run_attempt": "1",
-      "sha": "05af19d4eb45aab99dc9f96590a3d99394cef942"
-    },
-    "started_at": "2026-12-14T23:23:40.790059+00:00",
-    "finished_at": "2026-12-14T23:27:22.654786+00:00",
-    "system": {
-      "cpu": {
-        "model": "Apple M6 (Virtual)",
-        "vendor": "Apple",
-        "arch": "arm64",
-        "logical_cpus": 12,
-        "available_cpus": 12,
-        "threads_per_core": null,
-        "sockets": null,
-        "max_mhz": null,
-        "l3_cache": null,
-        "hypervisor": null,
-        "flags": null,
-        "cgroup_cpu_max": null,
-        "lscpu": {}
-      },
-      "memory": {
-        "total_bytes": 12884901888,
-        "cgroup_max": null
-      },
-      "disk": {
-        "workdir": "/Users/admin/actions-runner/_work/_temp",
-        "total_bytes": 139475673088,
-        "free_bytes": 43279949824,
-        "mount": null,
-        "devices": null
-      },
-      "os": {
-        "pretty_name": "macOS 26.6.2",
-        "kernel": "25.6.0",
-        "image_os": "macos26",
-        "image_version": "20261212.0615"
-      },
-      "virtualization": "apple",
-      "virtualization_layers": {
-        "vm": "apple",
-        "container": null
-      },
-      "dmi": {
-        "product_name": "VirtualMac2,1"
-      },
-      "network": {
-        "ip": "40.160.156.124",
-        "city": "Hillsboro",
-        "region": "Oregon",
-        "country": "US",
-        "loc": "45.5229,-122.9898",
-        "org": "AS16276 OVH SAS"
-      },
-      "runner": {
-        "name": "gbx-macos-7kty6vf2mf",
-        "environment": "self-hosted"
-      },
-      "tools": {
-        "docker": null,
-        "gcc": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
-        "python": "3.12.16"
-      },
-      "wall_seconds": 0.9565891669999473
-    },
-    "benchmarks": {
-      "apt_install": {
-        "manager": "brew",
-        "seconds": 6.567112834,
-        "wall_seconds": 6.567115833999878
-      },
-      "cpu_single": {
-        "skipped": "sysbench's CPU test doesn't do real work on macOS"
-      },
-      "cpu_multi": {
-        "skipped": "sysbench's CPU test doesn't do real work on macOS"
-      },
-      "memory": {
-        "threads": 12,
-        "buffer": "256M",
-        "mib_per_second": 109265.69,
-        "wall_seconds": 9.984307082999976
-      },
-      "disk": {
-        "seq_write": {
-          "mb_per_second": 11092.495529,
-          "iops": 10577.628158,
-          "p99_latency_us": 10944.512,
-          "direct": true
-        },
-        "seq_read": {
-          "mb_per_second": 14092.830683,
-          "iops": 13438.970735,
-          "p99_latency_us": 1597.44,
-          "direct": true
-        },
-        "rand_read": {
-          "mb_per_second": 459.579609,
-          "iops": 112201.053263,
-          "p99_latency_us": 242.688,
-          "direct": true
-        },
-        "rand_write": {
-          "mb_per_second": 248.549736,
-          "iops": 60680.087994,
-          "p99_latency_us": 667.648,
-          "direct": true
-        },
-        "wall_seconds": 73.72710079100011
-      },
-      "fsync": {
-        "skipped": "fsync doesn't flush to disk on macOS"
-      },
-      "download": {
-        "mb_per_second": 52.93744542480498,
-        "bytes": 529940918,
-        "seconds": 10.010700625000027,
-        "streams": 4,
-        "requests": 13,
-        "errors": [],
-        "cache_status": {
-          "HIT, HIT": 13
-        },
-        "warmup": {
-          "mb_per_second": 52.627109515610194,
-          "bytes": 526954638,
-          "requests": 13,
-          "cache_status": {
-            "HIT, MISS": 11,
-            "HIT, HIT": 2
-          }
-        },
-        "wall_seconds": 20.023937250000017
-      },
-      "compile_redis": {
-        "version": "8.10.3",
-        "jobs": 12,
-        "seconds": 13.010319250000066,
-        "github_download": {
-          "mb_per_second": 6.175315,
-          "bytes": 4780701,
-          "seconds": 0.774163,
-          "connect_seconds": 0.137434,
-          "ttfb_seconds": 0.35979
-        },
-        "cpu_accounting": {
-          "wall_seconds": 13.010321750000003
-        },
-        "wall_seconds": 13.997354874999928
-      },
-      "posthog_lint": {
-        "seconds": 2.427249626000048,
-        "ruff_check_seconds": 0.8964596670000446,
-        "ruff_format_seconds": 0.7014978340000653,
-        "oxlint_seconds": 0.8292921249999381,
-        "setup_seconds": 39.013655125000014,
-        "commit": "d6c597dcce1ddda132844d43f99c90a604fef6df",
-        "ruff": "0.15.22",
-        "oxlint": "1.78.0",
-        "wall_seconds": 43.21352333300001
-      },
-      "posthog_typecheck": {
-        "skipped": "ty needs more memory than the smallest Macs have"
-      },
-      "zod_test": {
-        "seconds": 14.112469665999924,
-        "tests": 8323,
-        "setup_seconds": 37.366030959,
-        "commit": "b500a2ee95134f81d74da7911d7378dd2853d042",
-        "nub": "0.8.3",
-        "node": "24.23.0",
-        "wall_seconds": 53.39477491599996
-      },
-      "cache": {
-        "size_mb": 1024,
-        "save_seconds": 1.2409131526947021,
-        "error": "cache-hit='', restored 0 bytes"
-      },
-      "docker": {
-        "skipped": "no Docker on macOS runners"
-      }
-    },
-    "only": null,
-    "cpu_accounting": {
-      "wall_seconds": 221.86600054099995
-    },
-    "timing": {
-      "queue_seconds": 9.0,
-      "job_seconds": 269.0
-    }
-  },
-  {
-    "schema_version": 1,
-    "benchmark_version": 6,
-    "spec": {
-      "provider": "groundbox",
-      "name": "Groundbox",
-      "label": "groundbox-macos",
-      "arch": "arm64",
-      "os": "macos",
-      "price_per_minute": 0.05,
-      "billing": {
-        "increment_seconds": 1
-      },
-      "enabled": true,
-      "notes": "M6, macOS 26. Groundbox's only macOS size.",
-      "pricing_source": "https://groundbox.dev/macos-ci",
-      "rep": 3,
-      "slug": "groundbox-macos"
-    },
-    "github": {
-      "repository": "lockyer-labs/runnersbench",
-      "run_id": "49418666204",
-      "run_attempt": "1",
-      "sha": "05af19d4eb45aab99dc9f96590a3d99394cef942"
-    },
-    "started_at": "2026-12-14T23:23:59.167970+00:00",
-    "finished_at": "2026-12-14T23:27:00.836887+00:00",
-    "system": {
-      "cpu": {
-        "model": "Apple M6 (Virtual)",
-        "vendor": "Apple",
-        "arch": "arm64",
-        "logical_cpus": 12,
-        "available_cpus": 12,
-        "threads_per_core": null,
-        "sockets": null,
-        "max_mhz": null,
-        "l3_cache": null,
-        "hypervisor": null,
-        "flags": null,
-        "cgroup_cpu_max": null,
-        "lscpu": {}
-      },
-      "memory": {
-        "total_bytes": 12884901888,
-        "cgroup_max": null
-      },
-      "disk": {
-        "workdir": "/Users/admin/actions-runner/_work/_temp",
-        "total_bytes": 139475673088,
-        "free_bytes": 43269345280,
-        "mount": null,
-        "devices": null
-      },
-      "os": {
-        "pretty_name": "macOS 26.6.2",
-        "kernel": "25.6.0",
-        "image_os": "macos26",
-        "image_version": "20261212.0652"
-      },
-      "virtualization": "apple",
-      "virtualization_layers": {
-        "vm": "apple",
-        "container": null
-      },
-      "dmi": {
-        "product_name": "VirtualMac2,1"
-      },
-      "network": {
-        "ip": "40.160.156.124",
-        "city": "Hillsboro",
-        "region": "Oregon",
-        "country": "US",
-        "loc": "45.5229,-122.9898",
-        "org": "AS16276 OVH SAS"
-      },
-      "runner": {
-        "name": "gbx-macos-ympklk9khz",
-        "environment": "self-hosted"
-      },
-      "tools": {
-        "docker": null,
-        "gcc": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
-        "python": "3.12.16"
-      },
-      "wall_seconds": 0.9576310829999954
-    },
-    "benchmarks": {
-      "apt_install": {
-        "manager": "brew",
-        "seconds": 5.543600291999994,
-        "wall_seconds": 5.543602917000001
-      },
-      "cpu_single": {
-        "skipped": "sysbench's CPU test doesn't do real work on macOS"
-      },
-      "cpu_multi": {
-        "skipped": "sysbench's CPU test doesn't do real work on macOS"
-      },
-      "memory": {
-        "threads": 12,
-        "buffer": "256M",
-        "mib_per_second": 108152.98,
-        "wall_seconds": 10.003559875000008
-      },
-      "disk": {
-        "seq_write": {
-          "mb_per_second": 12296.390233,
-          "iops": 11725.751617,
-          "p99_latency_us": 8847.36,
-          "direct": true
-        },
-        "seq_read": {
-          "mb_per_second": 13680.068782,
-          "iops": 13045.330311,
-          "p99_latency_us": 1515.52,
-          "direct": true
-        },
-        "rand_read": {
-          "mb_per_second": 459.159388,
-          "iops": 112098.460103,
-          "p99_latency_us": 257.024,
-          "direct": true
-        },
-        "rand_write": {
-          "mb_per_second": 263.27797,
-          "iops": 64275.848277,
-          "p99_latency_us": 585.728,
-          "direct": true
-        },
-        "wall_seconds": 73.63671679200002
-      },
-      "fsync": {
-        "skipped": "fsync doesn't flush to disk on macOS"
-      },
-      "download": {
-        "mb_per_second": 25.60579783698027,
-        "bytes": 256601885,
-        "seconds": 10.021241541999984,
-        "streams": 4,
-        "requests": 7,
-        "errors": [],
-        "cache_status": {
-          "HIT, HIT": 7
-        },
-        "warmup": {
-          "mb_per_second": 10.251299885991834,
-          "bytes": 102873177,
-          "requests": 4,
-          "cache_status": {
-            "HIT, HIT": 4
-          }
-        },
-        "wall_seconds": 20.056696625
-      },
-      "compile_redis": {
-        "version": "8.10.3",
-        "jobs": 12,
-        "seconds": 12.467913833000011,
-        "github_download": {
-          "mb_per_second": 4.820372,
-          "bytes": 4780701,
-          "seconds": 0.99177,
-          "connect_seconds": 0.217617,
-          "ttfb_seconds": 0.561285
-        },
-        "cpu_accounting": {
-          "wall_seconds": 12.467915707999992
-        },
-        "wall_seconds": 13.643595541999986
-      },
-      "posthog_lint": {
-        "seconds": 2.2889046660000076,
-        "ruff_check_seconds": 0.832014958000002,
-        "ruff_format_seconds": 0.6930897080000022,
-        "oxlint_seconds": 0.7638000000000034,
-        "setup_seconds": 17.05229829199999,
-        "commit": "d6c597dcce1ddda132844d43f99c90a604fef6df",
-        "ruff": "0.15.22",
-        "oxlint": "1.78.0",
-        "wall_seconds": 21.001285999999993
-      },
-      "posthog_typecheck": {
-        "skipped": "ty needs more memory than the smallest Macs have"
-      },
-      "zod_test": {
-        "seconds": 13.536731042000014,
-        "tests": 8323,
-        "setup_seconds": 21.627805459,
-        "commit": "b500a2ee95134f81d74da7911d7378dd2853d042",
-        "nub": "0.8.3",
-        "node": "24.23.0",
-        "wall_seconds": 36.823561375
-      },
-      "cache": {
-        "size_mb": 1024,
-        "save_seconds": 1.0712172985076904,
-        "error": "cache-hit='', restored 0 bytes"
-      },
-      "docker": {
-        "skipped": "no Docker on macOS runners"
-      }
-    },
-    "only": null,
-    "cpu_accounting": {
-      "wall_seconds": 181.667912209
-    },
-    "timing": {
-      "queue_seconds": 27.0,
-      "job_seconds": 230.0
+      "queue_seconds": 42.0,
+      "job_seconds": 272.0
     }
   }
 ]
