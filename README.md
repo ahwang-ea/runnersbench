@@ -35,6 +35,7 @@ spread.
 | ![](https://img.shields.io/badge/-%20-3ca951?style=flat-square) | [Celesto](https://celesto.ai/) | ✓ |  |  | [SOC 2 in progress](https://trust.celesto.ai/) |
 | ![](https://img.shields.io/badge/-%20-ff8ab7?style=flat-square) | [Checklane](https://checklane.sh/) | ✓ |  |  | – |
 | ![](https://img.shields.io/badge/-%20-343a40?style=flat-square) | [CircleCI](https://circleci.com/) | ✓ |  |  | [SOC 2 Type II](https://circleci.com/security/) |
+| ![](https://img.shields.io/badge/-%20-862e9c?style=flat-square) | [Coreload](https://coreload.com/) | ✓ |  |  | [SOC 2 Type I](https://coreload.com/security/) |
 | ![](https://img.shields.io/badge/-%20-a463f2?style=flat-square) | [Depot](https://depot.dev/) | ✓ | ✓ | ✓ | [SOC 2 Type II](https://depot.dev/security) |
 | ![](https://img.shields.io/badge/-%20-97bbf5?style=flat-square) | [FlameWill](https://flamewill.com/) |  | ✓ |  | – |
 | ![](https://img.shields.io/badge/-%20-9c6b4e?style=flat-square) | [GitHub](https://github.com/features/actions) | ✓ | ✓ | ✓ | [SOC 2 Type II · ISO 27001](https://docs.github.com/en/enterprise-cloud@latest/admin/overview/accessing-compliance-reports-for-your-enterprise) |
