@@ -759,10 +759,10 @@
       "name": "Coreload (16 GB)",
       "label": "coreload-fast-4core-4thread-16gb",
       "arch": "x64",
-      "price_per_minute": 0.0038,
+      "price_per_minute": 0.0076,
       "billing": {"increment_seconds": 1},
       "enabled": true,
-      "notes": "4 dedicated physical cores (4 threads, no SMT), 16 GB RAM, 120 GB NVMe, hardware-isolated Kata microVM per job. Billed per second. Effective rate after automatic +100% match on all top-ups ($10+); base list rate is $0.0076/min.",
+      "notes": "coreload.com. Ubuntu 24.04, 4 dedicated AMD Zen 5 cores (4 threads, SMT off), 16 GB, 120 GB NVMe, a fresh KVM microVM per job. Billed per second, no plan or seat fee. Top-ups of $10 or more get matched with the same again in credit, which halves the effective rate to $0.0038.",
       "pricing_source": "https://coreload.com/pricing/"
     },
     {
@@ -770,10 +770,10 @@
       "name": "Coreload (8 GB)",
       "label": "coreload-fast-2core-4thread-8gb",
       "arch": "x64",
-      "price_per_minute": 0.0019,
+      "price_per_minute": 0.0038,
       "billing": {"increment_seconds": 1},
       "enabled": true,
-      "notes": "2 physical cores (4 vCPU / SMT), 8 GB RAM, 100 GB NVMe, hardware-isolated Kata microVM per job. Billed per second. Effective rate after automatic +100% match on all top-ups ($10+); base list rate is $0.0038/min.",
+      "notes": "coreload.com. Ubuntu 24.04, 2 AMD Zen 5 cores with SMT (4 vCPU), 8 GB, 100 GB NVMe, a fresh KVM microVM per job. Billed per second, no plan or seat fee. Top-ups of $10 or more get matched with the same again in credit, which halves the effective rate to $0.0019.",
       "pricing_source": "https://coreload.com/pricing/"
     }
   ]
