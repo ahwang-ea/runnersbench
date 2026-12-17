@@ -96,6 +96,10 @@ benchmark version unless `force` is set.
 merges the results, adds queue times, rebuilds the [site](site/) from every
 stored result and refreshes the provider table above.
 
+The site is GitHub Pages behind Cloudflare. Cloudflare rules, set up by
+[`scripts/cloudflare.py`](scripts/cloudflare.py), serve `index.md` (a copy of
+`llms.txt`) at `/` and Markdown 404s to agents that ask for Markdown.
+
 Each run's samples are also archived as measured in `results/runs/` on
 `gh-pages`, and [`scripts/history.py`](scripts/history.py) turns the archive
 into the site's History chart, comparing only runs measured the same way.

@@ -304,8 +304,10 @@ def main():
     html = html.replace("      <!-- seo:results -->", "      " + results_html(data))
     with open(path, "w") as f:
         f.write(html)
-    with open(os.path.join(site, "llms.txt"), "w") as f:
-        f.write(llms_txt(data, names, qa))
+    # index.md is what Cloudflare serves at / to requests that ask for Markdown (scripts/cloudflare.py).
+    for name in ("llms.txt", "index.md"):
+        with open(os.path.join(site, name), "w") as f:
+            f.write(llms_txt(data, names, qa))
 
     with open(os.path.join(site, "robots.txt"), "w") as f:
         f.write(f"User-agent: *\nAllow: /\n\nSitemap: {URL}sitemap.xml\n")
