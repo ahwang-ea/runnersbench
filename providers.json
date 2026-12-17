@@ -10,7 +10,7 @@
     "buildkite": {"soc2": "Type II", "source": "https://buildkite.com/about/security/"},
     "celesto": {"soc2": "In progress", "note": "ISO 27001 is also in progress.", "source": "https://trust.celesto.ai/"},
     "circleci": {"soc2": "Type II", "source": "https://circleci.com/security/"},
-    "coreload": {"soc2": "Type I", "source": "https://coreload.com/security/"},
+    "coreload": {"soc2": "Type I", "note": "ISO 27001 is also in progress; hardware runs in ISO 27001 certified data centres.", "source": "https://coreload.com/security/"},
     "depot": {"soc2": "Type II", "source": "https://depot.dev/security"},
     "github": {"soc2": "Type II", "iso27001": true, "source": "https://docs.github.com/en/enterprise-cloud@latest/admin/overview/accessing-compliance-reports-for-your-enterprise"},
     "groundbox": {"soc2": "In progress", "note": "Working towards SOC 2 Type II; GDPR is also in progress.", "source": "https://trust.groundbox.dev/"},
