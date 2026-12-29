@@ -143,9 +143,10 @@ install its GitHub App on this repo's account, then add an entry to
   like Namespace's.
 - `price_per_minute` may be `null`; `enabled: false` parks a runner.
 - `docker_cache` picks a provider's own Docker layer caching (`blacksmith`,
-  `depot`, `flamewill`, `namespace` or `groundbox`; the workflow has matching
-  steps), and `docker_cache_url` points `type=gha` at a provider's own cache
-  server. `depot_project` is the Depot project that holds the build cache.
+  `depot`, `flamewill`, `namespace`, `groundbox` or `beam`; the workflow has
+  matching steps), and `docker_cache_url` points `type=gha` at a provider's own
+  cache server. `depot_project` is the Depot project that holds the build
+  cache.
 - `"docker": false` skips the Docker build jobs for a runner with no Docker
   daemon.
 - The top-level `compliance` object holds each provider's SOC 2 and ISO 27001

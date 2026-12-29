@@ -55,8 +55,8 @@ jobs:
         uses: depot/use-action@v1
         with:
           project: ${{ matrix.depot_project }}
-      # Namespace runners already point Docker at Namespace's remote builders, and Groundbox keeps the
-      # default builder's layers between jobs, so neither sets up a builder.
+      # Namespace runners already point Docker at Namespace's remote builders, and Groundbox and Beam keep
+      # the default builder's layers between jobs, so none of them sets up a builder.
       - name: Cold build
         continue-on-error: true
         env:
@@ -112,8 +112,8 @@ jobs:
         uses: depot/use-action@v1
         with:
           project: ${{ matrix.depot_project }}
-      # Namespace runners already point Docker at Namespace's remote builders, and Groundbox keeps the
-      # default builder's layers between jobs, so neither sets up a builder.
+      # Namespace runners already point Docker at Namespace's remote builders, and Groundbox and Beam keep
+      # the default builder's layers between jobs, so none of them sets up a builder.
       - uses: actions/download-artifact@v8
         continue-on-error: true
         with:
