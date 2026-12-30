@@ -40,6 +40,7 @@ spread.
 | ![](https://img.shields.io/badge/-%20-97bbf5?style=flat-square) | [FlameWill](https://flamewill.com/) |  | ✓ |  | – |
 | ![](https://img.shields.io/badge/-%20-9c6b4e?style=flat-square) | [GitHub](https://github.com/features/actions) | ✓ | ✓ | ✓ | [SOC 2 Type II · ISO 27001](https://docs.github.com/en/enterprise-cloud@latest/admin/overview/accessing-compliance-reports-for-your-enterprise) |
 | ![](https://img.shields.io/badge/-%20-9498a0?style=flat-square) | [Groundbox](https://groundbox.dev/) | ✓ | ✓ | ✓ | [SOC 2 in progress](https://trust.groundbox.dev/) |
+| ![](https://img.shields.io/badge/-%20-f08c00?style=flat-square) | [Heaven](https://heaven.dev/) | ✓ |  |  | [SOC 2 in progress](https://pools.heaven.dev/docs/security#compliance) |
 | ![](https://img.shields.io/badge/-%20-a9c934?style=flat-square) | [Homemade](https://homemade.dev/) | ✓ |  |  | – |
 | ![](https://img.shields.io/badge/-%20-2e9fd8?style=flat-square) | [Instabox](https://instabox.sh/) | ✓ |  | ✓ | – |
 | ![](https://img.shields.io/badge/-%20-1c32ff?style=flat-square) | [Jog](https://usejog.com/) | ✓ |  |  | – |
