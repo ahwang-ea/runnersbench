@@ -781,7 +781,7 @@
       "name": "Coreload Lite",
       "label": "coreload-lite-4vcpu-8gb",
       "arch": "x64",
-      "price_per_minute": 0.001,
+      "price_per_minute": 0.0005,
       "billing": {"increment_seconds": 1},
       "enabled": true,
       "notes": "coreload.com. Ubuntu 24.04, 4 vCPU on 1 dedicated AMD Zen 5 core, which can burst onto idle cores in the host, 8 GB (7 GiB usable), 100 GB NVMe, a fresh KVM microVM per job. Billed per second, no plan or seat fee.",
